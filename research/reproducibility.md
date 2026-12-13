@@ -29,4 +29,4 @@ Expected selected simulator: `logistic_regression_full` (PR-AUC `0.8484`, Brier 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests synthetic_repo/tests -v
 ```
-Expected result: `24 passed`.
+Expected result: `29 passed`.

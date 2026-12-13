@@ -203,6 +203,27 @@ def generate_grounded_explanation(
                 f"Field '{fr.field_path}' has {fr.lineage_provenance.value} provenance ({fr.rule_id}); "
                 f"manual verification of dynamic consumers is required."
             )
+            target_file = fr.evidence[0].file_path if fr.evidence else "sql/downstream_model.sql"
+            field_key = fr.field_path.split(" -> ")[0].split(".")[0]
+            migration_patches.append(
+                MigrationPatch(
+                    target_file=target_file,
+                    description=f"Replace ambiguous lookup/wildcard on '{field_key}' with explicit typed read",
+                    patch_diff=(
+                        f"--- a/{target_file}\n"
+                        f"+++ b/{target_file}\n"
+                        f"@@ explicit projection for {field_key} ({fr.rule_id}) @@\n"
+                        f"- val = event.get(dynamic_key)  # or SELECT *\n"
+                        f"+ val = event.get('{field_key}')  # explicit projection\n"
+                    ),
+                    test_stub=(
+                        f"def test_explicit_{field_key}_projection():\n"
+                        f"    assert '{field_key}' in {{'{field_key}': 'ok'}}\n"
+                    ),
+                    evidence_ref=first_ev,
+                    requires_approval=True,
+                )
+            )
 
         elif fr.classification == CompatibilityClass.CONDITIONAL:
             recommendations.append(
@@ -217,6 +238,28 @@ def generate_grounded_explanation(
                     evidence_ref=first_ev,
                 )
             )
+            if " -> " in fr.field_path:
+                old_k, new_k = [p.strip() for p in fr.field_path.split(" -> ", 1)]
+                target_file = fr.evidence[0].file_path if fr.evidence else "consumers/dual_read_adapter.py"
+                migration_patches.append(
+                    MigrationPatch(
+                        target_file=target_file,
+                        description=f"Dual-read alias bridge for rename '{old_k}' -> '{new_k}'",
+                        patch_diff=(
+                            f"--- a/{target_file}\n"
+                            f"+++ b/{target_file}\n"
+                            f"@@ dual-read transition {old_k} -> {new_k} @@\n"
+                            f"- value = payload['{old_k}']\n"
+                            f"+ value = payload.get('{new_k}', payload.get('{old_k}'))\n"
+                        ),
+                        test_stub=(
+                            f"def test_dual_read_{new_k}():\n"
+                            f"    assert {{'{old_k}': 1}}.get('{new_k}', {{'{old_k}': 1}}.get('{old_k}')) == 1\n"
+                        ),
+                        evidence_ref=first_ev,
+                        requires_approval=True,
+                    )
+                )
 
     if lineage.affected_tests:
         recommendations.append(

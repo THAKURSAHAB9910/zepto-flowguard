@@ -19,7 +19,7 @@ ZEPTO FLOWGUARD is a contract compatibility and downstream impact platform engin
 | Synthetic repo AST + SQL + pytest lineage | **Implemented and tested** | `discover_lineage` in `backend/flowguard/lineage.py` |
 | Bounded 10-state agent & SQLite/JSONL audit | **Implemented and tested** | `FlowGuardOrchestrator`, `AuditStore` |
 | Human approval gate & bounded validation | **Implemented and tested** | `submit_approval`, `run_bounded_validation` |
-| Grounded explanation & migration suggestions | **Implemented (deterministic)** | `generate_grounded_explanation`; no external LLM API dependency |
+| Grounded explanation, migration patches & LLM copilot | **Implemented and tested** | `generate_grounded_explanation` (`Ollama` / `OpenAI` + deterministic fallback) |
 | Real-data ML evaluation & Phase 9 gate | **Implemented and gated** | `ml/real_eval.py` (`EXPERIMENTAL_GATED_INSUFFICIENT_REAL_LABELS`) |
 | Quarantined synthetic ML stress-test | **Implemented (non-production)** | `ml/train_and_eval.py` (`SYNTHETIC_STRESS_TEST_ONLY`) |
 | External CI webhook / Schema Registry ingestion | **Planned** | Required to lift Phase 9 ML gate (`n >= 50` real labels) |

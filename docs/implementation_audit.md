@@ -51,7 +51,7 @@
 
 ## 3. Verified Test & Execution Results
 
-- **Full Pytest Suite (`.\.venv\Scripts\python.exe -m pytest tests synthetic_repo/tests -v`):** **24 passed in 11.79s** (0 failed; 1 Starlette `httpx2` deprecation warning).
+- **Full Pytest Suite (`.\.venv\Scripts\python.exe -m pytest tests synthetic_repo/tests -v`):** **29 passed in 16.19s** (0 failed; 1 Starlette `httpx2` deprecation warning).
 - **CloudEvents Real Python SDK Subset (`test_json.py` + `test_v1_event.py` executed inside bounded `VALIDATE`):** **59 passed in 0.10s**.
 - **Frontend Production Build (`npm run build` in `frontend/`):** **Succeeded in 1.00s** (`tsc -b && vite build`, 36 modules bundled).
 - **Browser End-to-End Verification (`http://127.0.0.1:8765`):** Verified 8-step walkthrough across `cloudevents-spec`, `box-openapi`, Synthetic Case 1 (`product_catalogue`), Synthetic Case 4 (`notifications_event`), `Real Eval & ML Gate` tab, and `Audit Trail` tab with zero console errors and zero HTTP >= 400 errors.

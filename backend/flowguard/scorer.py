@@ -59,7 +59,7 @@ class RiskScorer:
     ) -> RiskPrediction:
         feats = extract_prevalidation_features(contract_name, diff_result, lineage, compatibility)
 
-        if data_origin == "REAL_OSS":
+        if data_origin in ("REAL_OSS", "CUSTOM"):
             contribs = [
                 {
                     "feature": fname,
@@ -80,9 +80,9 @@ class RiskScorer:
                 top_contributors=contribs,
                 pre_validation_only=True,
                 disclaimer=(
-                    "PHASE 9 GATED: Supervised ML failure prediction is disabled for real OSS contracts "
-                    "(n=10 verified outcomes < 50 threshold). Synthetic ML weights are never applied to real schemas; "
-                    "deterministic compatibility rules remain authoritative."
+                    "PHASE 9 GATED: Supervised ML failure prediction is disabled for real and custom contracts "
+                    "(n=10 verified real outcomes < 50 threshold). Synthetic ML weights are never applied outside "
+                    "quarantined synthetic simulations; deterministic compatibility rules remain authoritative."
                 ),
             )
 

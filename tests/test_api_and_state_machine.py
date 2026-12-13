@@ -153,3 +153,26 @@ def test_approval_token_guard_when_configured(tmp_path: Path, monkeypatch) -> No
     )
     assert r_ok.status_code == 200
     assert r_ok.json()["current_state"] == "REPORT"
+
+
+def test_custom_contract_ml_is_gated_and_unknown_generates_patch(tmp_path: Path) -> None:
+    app = create_app(repo_root=Path(__file__).resolve().parents[1], data_dir=tmp_path)
+    client = TestClient(app)
+
+    r_custom = client.post(
+        "/api/runs",
+        json={
+            "contract_name": "custom_order",
+            "format": "json_schema",
+            "v1_text": '{"type":"object","required":["id"],"properties":{"id":{"type":"string"}}}',
+            "v2_text": '{"type":"object","required":["id","fee"],"properties":{"id":{"type":"string"},"fee":{"type":"number"}}}',
+        },
+    )
+    assert r_custom.status_code == 200
+    custom_run = r_custom.json()
+    assert custom_run["risk_prediction"]["gated"] is True
+    assert custom_run["risk_prediction"]["risk_band"] == "GATED"
+
+    r_unk = client.post("/api/runs", json={"case_id": "case-4-ambiguous-lineage"})
+    assert r_unk.status_code == 200
+    assert len(r_unk.json()["explanation"]["migration_patches"]) >= 1
