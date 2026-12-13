@@ -43,4 +43,5 @@
 - Proposes a low-risk shadow-mode rollout first (Weeks 1–3), followed by CI consumer telemetry collection toward `>= 50` independent outcomes (Weeks 4–7), and only then re-evaluating the ML gate and optional HP Z PoC (Weeks 8–12), with explicit stop rules.
 
 ## Slide 12 — Executive Recommendation & Next Steps
-- Recommendation: Approve the 3-week read-only CI shadow pilot on 3–5 internal contract repositories while keeping ML gated until real failure labels meet the Phase 9 threshold. Live workspace verified at https://zepto-flowguard.vercel.app and https://github.com/THAKURSAHAB9910/zepto-flowguard.
+- Recommendation: Approve the 3-week read-only CI shadow pilot on 3–5 internal contract repositories while keeping ML gated until real failure labels meet the Phase 9 threshold.
+- Modelled ROI assumptions (not measured telemetry): at ~40 contract-touching PRs/week (~30 min saved per review) plus ~2 avoided breaking incidents/quarter (~6 eng-hrs each), shadow + gate checks save ~104 engineering hours/month with zero external cloud LLM token egress on HP Z hardware. Live workspace verified at https://zepto-flowguard.vercel.app and https://github.com/THAKURSAHAB9910/zepto-flowguard.

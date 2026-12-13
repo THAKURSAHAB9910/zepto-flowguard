@@ -37,3 +37,8 @@
   - `Q4_K_M` weights (~38–42 GB) + 16K–32K KV cache (~8–16 GB) + OS/framework (~8 GB) ≈ **54–66 GB**. Fits 1–2 concurrent developer streams on Z2 Mini G1a (96 GB GPU allocation) or ZGX Nano (128 GB unified), constrained by 273 GB/s memory bandwidth during parallel token generation.
   - Multi-team concurrency (4–12+ parallel 70B streams or Q8/FP16) requires discrete high-bandwidth GDDR7 VRAM on HP Z8 Fury G5 (1–2+ RTX PRO 6000 96 GB cards).
 - **Unverified Gap:** Neither PlantoOS/Medhara nor HP Z hardware has been benchmarked with FLOWGUARD yet.
+
+## 4. Modelled CEO ROI Assumptions (Slide 12 — Not Measured Telemetry)
+- **PR Review Savings:** Assumed `~40` contract-touching PRs/week across engineering teams × `0.5` eng-hr saved per PR (`~86.7` eng-hrs/month, assuming `4.33` wks/month).
+- **Avoided Breakage Incidents:** Assumed `2` avoided schema-related downstream incidents/quarter × `6` eng-hrs triage & rollback each (`~4` eng-hrs/month; `~17.3` if counting downstream data-ops impact, rounded conservatively to `~104 eng-hrs/month` total).
+- **Cloud Token Egress:** `$0` ongoing external LLM token egress once local inference runs on on-premises HP Z workstations (one-time hardware capex replaces per-token cloud API spend).
