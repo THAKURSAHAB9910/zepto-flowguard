@@ -2,6 +2,9 @@
 
 **Understand the contract. Prevent the break. Ship with confidence.**
 
+> **Live Deployment (Vercel):** [https://zepto-flowguard.vercel.app](https://zepto-flowguard.vercel.app)  
+> **GitHub Repository:** [https://github.com/THAKURSAHAB9910/zepto-flowguard](https://github.com/THAKURSAHAB9910/zepto-flowguard)
+
 ZEPTO FLOWGUARD is an evidence-grounded data-contract compatibility and downstream impact intelligence platform. It parses schema changes across **JSON Schema**, **OpenAPI 3.x**, and **Avro (`.avsc`)**, discovers verified producer–consumer lineage from actual source files, applies deterministic compatibility rules, tracks uncertainty when lineage is incomplete, and gates validation execution behind human approval and an append-only audit trail.
 
 > **Provenance & Independence Notice:** ZEPTO FLOWGUARD evaluates **44 real historical schema transitions** extracted from 5 public open-source repositories (`cloudevents/spec`, `modelcontextprotocol/modelcontextprotocol`, `box/box-openapi`, `frictionlessdata/specs`, `asyncapi/spec-json-schemas`) separately from its **quarantined synthetic quick-commerce repository** (`synthetic_repo/`). It has zero access to Zepto internal schemas, services, or production incidents.
@@ -69,6 +72,8 @@ Evaluated strictly on **44 real public OSS schema transitions** (`real_data/real
 ---
 
 ## Quick Start
+
+Use the hosted Vercel deployment at [https://zepto-flowguard.vercel.app](https://zepto-flowguard.vercel.app), or run locally:
 
 ```powershell
 # 1. Create virtual environment & install dependencies (add requirements-ml.txt for offline ML training)
