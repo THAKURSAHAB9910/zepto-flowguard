@@ -14,7 +14,7 @@
 
 ## Slide 4 — Bounded 10-State Workflow & Compact Navigation
 - Unlike open-ended agents, FLOWGUARD enforces a strict 10-step state machine (`INSPECT → PARSE → DIFF → TRACE → CLASSIFY → SCORE → EXPLAIN → APPROVE → VALIDATE → REPORT`) and pauses at step 8 for human sign-off.
-- The redesigned UI organizes engineering workflows into 8 concise icon-led sections (`Overview`, `Contracts`, `Schemas`, `Lineage`, `Compatibility`, `Risk`, `Experiments`, `Reports`).
+- The redesigned UI organizes engineering workflows across 8 workspace views (`Overview`, `Contracts`, `Schemas`, `Lineage`, `Compatibility`, `Risk`, `Experiments`, `Reports`).
 
 ## Slide 5 — System Architecture
 - Deterministic parsing (`JSON Schema`, `OpenAPI 3.x`, `Avro .avsc`), diffing, lineage discovery, and compatibility classification form the authoritative core.
@@ -43,4 +43,4 @@
 - Proposes a low-risk shadow-mode rollout first (Weeks 1–3), followed by CI consumer telemetry collection toward `>= 50` independent outcomes (Weeks 4–7), and only then re-evaluating the ML gate and optional HP Z PoC (Weeks 8–12), with explicit stop rules.
 
 ## Slide 12 — Executive Recommendation & Next Steps
-- Recommendation: Approve the 3-week read-only CI shadow pilot on 3–5 internal contract repositories while keeping ML gated until real failure labels meet the Phase 9 threshold.
+- Recommendation: Approve the 3-week read-only CI shadow pilot on 3–5 internal contract repositories while keeping ML gated until real failure labels meet the Phase 9 threshold. Live workspace verified at https://zepto-flowguard.vercel.app and https://github.com/THAKURSAHAB9910/zepto-flowguard.
