@@ -130,3 +130,26 @@ def test_stateless_approve_rehydrates_on_cold_start(tmp_path: Path) -> None:
     fin = r_app.json()
     assert fin["current_state"] == "REPORT"
     assert fin["validation"]["overall_passed"] is True
+
+
+def test_approval_token_guard_when_configured(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("FLOWGUARD_APPROVAL_TOKEN", "secret-gate-token")
+    app = create_app(repo_root=Path(__file__).resolve().parents[1], data_dir=tmp_path)
+    client = TestClient(app)
+
+    r_run = client.post("/api/runs", json={"case_id": "case-1-optional-addition"})
+    run_id = r_run.json()["run_id"]
+
+    r_denied = client.post(
+        f"/api/runs/{run_id}/approve",
+        json={"approved": True, "reviewer": "qa", "rationale": "Missing header"},
+    )
+    assert r_denied.status_code == 403
+
+    r_ok = client.post(
+        f"/api/runs/{run_id}/approve",
+        headers={"X-FlowGuard-Approval-Token": "secret-gate-token"},
+        json={"approved": True, "reviewer": "qa", "rationale": "Authorized", "acknowledged_risks": True},
+    )
+    assert r_ok.status_code == 200
+    assert r_ok.json()["current_state"] == "REPORT"

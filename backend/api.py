@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -236,7 +236,14 @@ def create_app(repo_root: Path = REPO_ROOT, data_dir: Path = DATA_DIR) -> FastAP
         return run
 
     @app.post("/api/runs/{run_id}/approve", response_model=PipelineRun)
-    def approve_or_reject_run(run_id: str, req: ApprovalRequest) -> PipelineRun:
+    def approve_or_reject_run(
+        run_id: str,
+        req: ApprovalRequest,
+        x_flowguard_approval_token: Optional[str] = Header(default=None),
+    ) -> PipelineRun:
+        required_token = os.environ.get("FLOWGUARD_APPROVAL_TOKEN")
+        if required_token and x_flowguard_approval_token != required_token:
+            raise HTTPException(status_code=403, detail="Invalid or missing X-FlowGuard-Approval-Token.")
         target_run_id = run_id
         if audit_store.get_run(run_id) is None and req.fallback_payload is not None:
             rehydrated = create_run(req.fallback_payload)

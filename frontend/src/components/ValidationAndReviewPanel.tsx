@@ -46,6 +46,26 @@ export const ValidationAndReviewPanel: React.FC<Props> = ({
           >
             GATE: {run.approval.status}
           </span>
+          {run.explanation?.migration_patches && run.explanation.migration_patches.length > 0 && (
+            <details style={{ marginTop: 6 }}>
+              <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 12, color: "var(--purple-deep)" }}>
+                Reviewable Consumer Migration Patches ({run.explanation.migration_patches.length}) ·{" "}
+                {run.explanation.provider || "deterministic_fallback"}
+              </summary>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
+                {run.explanation.migration_patches.map((mp, idx) => (
+                  <div key={idx} style={{ border: "1px solid var(--border)", borderRadius: 8, padding: 8 }}>
+                    <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 4 }}>
+                      {mp.target_file} — {mp.description}
+                    </div>
+                    <pre className="code-block" style={{ maxHeight: 130 }}>{mp.patch_diff}</pre>
+                    <pre className="code-block" style={{ maxHeight: 100, marginTop: 4 }}>{mp.test_stub}</pre>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+
           {run.report_markdown && (
             <button type="button" className="btn btn-sm" onClick={onExportReport} title="Export Markdown report">
               <Download size={13} />
@@ -180,6 +200,26 @@ export const ValidationAndReviewPanel: React.FC<Props> = ({
                 </div>
               )}
             </>
+          )}
+
+          {run.explanation?.migration_patches && run.explanation.migration_patches.length > 0 && (
+            <details style={{ marginTop: 6 }}>
+              <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 12, color: "var(--purple-deep)" }}>
+                Reviewable Consumer Migration Patches ({run.explanation.migration_patches.length}) ·{" "}
+                {run.explanation.provider || "deterministic_fallback"}
+              </summary>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
+                {run.explanation.migration_patches.map((mp, idx) => (
+                  <div key={idx} style={{ border: "1px solid var(--border)", borderRadius: 8, padding: 8 }}>
+                    <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 4 }}>
+                      {mp.target_file} — {mp.description}
+                    </div>
+                    <pre className="code-block" style={{ maxHeight: 130 }}>{mp.patch_diff}</pre>
+                    <pre className="code-block" style={{ maxHeight: 100, marginTop: 4 }}>{mp.test_stub}</pre>
+                  </div>
+                ))}
+              </div>
+            </details>
           )}
 
           {run.report_markdown && (

@@ -190,10 +190,21 @@ class RecommendationItem(BaseModel):
     evidence_ref: Optional[str] = None
 
 
+class MigrationPatch(BaseModel):
+    target_file: str
+    description: str
+    patch_diff: str
+    test_stub: str
+    evidence_ref: Optional[str] = None
+    requires_approval: bool = True
+
+
 class ExplanationResult(BaseModel):
     summary: str
+    provider: str = "deterministic_fallback"
     evidence_citations: List[str] = Field(default_factory=list)
     recommendations: List[RecommendationItem] = Field(default_factory=list)
+    migration_patches: List[MigrationPatch] = Field(default_factory=list)
     uncertainty_notes: List[str] = Field(default_factory=list)
     grounded_only: bool = True
 

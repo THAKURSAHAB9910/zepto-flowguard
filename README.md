@@ -110,8 +110,8 @@ Open `http://127.0.0.1:8765` in your browser.
 ## Known Limitations
 
 - Verified real-world consumer failure labels remain small (`n = 10`) because public specification repositories rarely include production downstream runtime telemetry; real-contract ML prediction returns `GATED` under Phase 9.
-- Explanation and recommendation text (`backend/flowguard/explainer.py`) currently uses deterministic evidence-cited templates with no external LLM client wired.
+- Explanation and consumer migration patch synthesis (`backend/flowguard/explainer.py`) supports optional local `Ollama` (`FLOWGUARD_LLM_PROVIDER=ollama`) or `OpenAI`-compatible endpoints, falling back to deterministic evidence-cited templates when unconfigured.
 - OpenAPI analysis inspects `components.schemas` (plus inline `paths` request/response JSON schemas when `components.schemas` is absent) rather than full HTTP header/query parameter matrices.
 - Avro support covers `.avsc` record schemas (`fields`, nested records, unions, defaults, aliases) without Schema Registry wire-ID governance.
-- Hosted Vercel preview uses ephemeral `/tmp` storage; `fallback_payload` re-hydrates approval requests statelessly across serverless cold starts, while long-term audit history requires an external database (e.g. PostgreSQL).
-- No `LICENSE` file is included yet pending confirmation of copyright ownership and license choice.
+- Hosted Vercel preview uses ephemeral `/tmp` storage; `fallback_payload` re-hydrates approval requests statelessly across serverless cold starts, while long-term audit history requires an external database (e.g. PostgreSQL). Set `FLOWGUARD_APPROVAL_TOKEN` to require `X-FlowGuard-Approval-Token` on `/approve`.
+- Released under the [MIT License](LICENSE).

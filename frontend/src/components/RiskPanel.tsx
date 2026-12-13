@@ -20,7 +20,9 @@ export const RiskPanel: React.FC<Props> = ({ run }) => {
           <h2 className="panel-title">ML Risk Score (Experimental)</h2>
         </div>
         <span className={riskChipClass(risk.risk_band)}>
-          {risk.risk_band} · {(risk.failure_probability * 100).toFixed(1)}%
+          {risk.gated || risk.risk_band === "GATED"
+            ? "PHASE 9 GATED"
+            : `${risk.risk_band} · ${(risk.failure_probability * 100).toFixed(1)}%`}
         </span>
       </div>
 

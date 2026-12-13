@@ -25,6 +25,7 @@ export function provenanceChipClass(prov: ProvenanceStatus): string {
 }
 
 export function riskChipClass(band: string): string {
+  if (band === "GATED") return "chip chip-warning";
   if (band === "CRITICAL" || band === "HIGH") return "chip chip-error";
   if (band === "MEDIUM") return "chip chip-warning";
   return "chip chip-success";

@@ -134,8 +134,9 @@ export interface CompatibilityReport {
 export interface RiskPrediction {
   model_name: string;
   failure_probability: number;
-  risk_band: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+  risk_band: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "GATED";
   predicted_failure: boolean;
+  gated?: boolean;
   feature_vector: Record<string, number>;
   top_contributors: Array<{
     feature: string;
@@ -156,10 +157,21 @@ export interface RecommendationItem {
   evidence_ref?: string | null;
 }
 
+export interface MigrationPatch {
+  target_file: string;
+  description: string;
+  patch_diff: string;
+  test_stub: string;
+  evidence_ref?: string | null;
+  requires_approval: boolean;
+}
+
 export interface ExplanationResult {
   summary: string;
+  provider?: string;
   evidence_citations: string[];
   recommendations: RecommendationItem[];
+  migration_patches?: MigrationPatch[];
   uncertainty_notes: string[];
   grounded_only: boolean;
 }

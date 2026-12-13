@@ -1,0 +1,106 @@
+{
+  "policy": "EXECUTION_GROUNDED_NO_LOGIT_FORMULA",
+  "cases_evaluated": 4,
+  "precision": 1.0,
+  "recall": 1.0,
+  "confusion_matrix": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "cases": [
+    {
+      "case_id": "case-1-optional-addition",
+      "contract": "product_catalogue",
+      "predicted_verdict": "BACKWARD_COMPATIBLE",
+      "actual_validation_passed": true,
+      "checks": [
+        {
+          "name": "backward_compat_v1_payload[0]_against_v2_schema",
+          "passed": true
+        },
+        {
+          "name": "forward_compat_v2_payload[0]_against_v1_schema",
+          "passed": false
+        },
+        {
+          "name": "pytest:synthetic_repo/tests/test_catalogue_and_inventory.py (FLOWGUARD_TARGET_VERSION=v2)",
+          "passed": true
+        }
+      ],
+      "confirmed_edges": 27,
+      "unknown_edges": 0
+    },
+    {
+      "case_id": "case-2-breaking-type-change",
+      "contract": "pricing_quote",
+      "predicted_verdict": "BREAKING",
+      "actual_validation_passed": false,
+      "checks": [
+        {
+          "name": "backward_compat_v1_payload[0]_against_v2_schema",
+          "passed": false
+        },
+        {
+          "name": "forward_compat_v2_payload[0]_against_v1_schema",
+          "passed": false
+        },
+        {
+          "name": "pytest:synthetic_repo/tests/test_pricing_and_order.py (FLOWGUARD_TARGET_VERSION=v2)",
+          "passed": false
+        }
+      ],
+      "confirmed_edges": 20,
+      "unknown_edges": 0
+    },
+    {
+      "case_id": "case-3-required-nullability",
+      "contract": "order_lifecycle",
+      "predicted_verdict": "BREAKING",
+      "actual_validation_passed": false,
+      "checks": [
+        {
+          "name": "backward_compat_v1_payload[0]_against_v2_schema",
+          "passed": false
+        },
+        {
+          "name": "forward_compat_v2_payload[0]_against_v1_schema",
+          "passed": true
+        },
+        {
+          "name": "pytest:synthetic_repo/tests/test_pricing_and_order.py (FLOWGUARD_TARGET_VERSION=v2)",
+          "passed": true
+        }
+      ],
+      "confirmed_edges": 31,
+      "unknown_edges": 0
+    },
+    {
+      "case_id": "case-4-ambiguous-lineage",
+      "contract": "notifications_event",
+      "predicted_verdict": "UNKNOWN",
+      "actual_validation_passed": false,
+      "checks": [
+        {
+          "name": "backward_compat_v1_payload[0]_against_v2_schema",
+          "passed": true
+        },
+        {
+          "name": "forward_compat_v2_payload[0]_against_v1_schema",
+          "passed": true
+        },
+        {
+          "name": "pytest:synthetic_repo/tests/test_delivery_and_notifications.py (FLOWGUARD_TARGET_VERSION=v2)",
+          "passed": false
+        }
+      ],
+      "confirmed_edges": 18,
+      "unknown_edges": 4
+    }
+  ]
+}
