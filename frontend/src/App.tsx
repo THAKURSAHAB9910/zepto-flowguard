@@ -122,11 +122,25 @@ export const App: React.FC = () => {
     setValidating(true);
     setError(null);
     try {
+      const fallback_payload =
+        activeRun.data_origin === "REAL_OSS" && activeRun.case_id
+          ? { real_case_id: activeRun.case_id }
+          : activeRun.data_origin === "SYNTHETIC" && activeRun.case_id
+            ? { case_id: activeRun.case_id }
+            : {
+                contract_name: activeRun.contract_name,
+                format: activeRun.format,
+                schema_name: activeRun.schema_name ?? undefined,
+                v1_text: activeRun.v1_source,
+                v2_text: activeRun.v2_source,
+                rename_map: activeRun.rename_map,
+              };
       const updated = await submitApproval(activeRun.run_id, {
         approved,
         reviewer: reviewer.trim() || "reviewer",
         rationale: rationale.trim() || (approved ? "Approved for validation" : "Rejected"),
         acknowledged_risks: ackRisk,
+        fallback_payload,
       });
       setActiveRun(updated);
     } catch (e) {

@@ -594,6 +594,51 @@ def discover_lineage(
                                         evidence=dyn_ev,
                                     ),
                                 )
+                elif not cons_match and not prod_match:
+                    # Unannotated AST fallback: infer consumer when >= 2 schema fields are literally accessed
+                    visitor = _FieldAccessVisitor()
+                    visitor.visit(node)
+                    matched_fields = [(f, ln) for f, ln in visitor.confirmed_fields if f in known_field_names]
+                    unique_matched = {f for f, _ in matched_fields}
+                    if len(unique_matched) >= 2:
+                        cons_id = f"consumer:{node.name}"
+                        consumers_found.append((node.name, 2))
+                        func_ev = [
+                            read_evidence_snippet(
+                                repo_root,
+                                rel_path,
+                                node.lineno,
+                                min(len(lines), node.end_lineno or node.lineno + 10),
+                                "ast_inferred_field_overlap",
+                            )
+                        ]
+                        _add_node(
+                            nodes,
+                            LineageNode(
+                                id=cons_id,
+                                layer="Consumer",
+                                label=node.name,
+                                provenance=ProvenanceStatus.INFERRED,
+                                metadata={"file": rel_path, "line": node.lineno, "criticality": "medium"},
+                                evidence=func_ev,
+                            ),
+                        )
+                        seen_inf: Set[str] = set()
+                        for af, ln in matched_fields:
+                            if af not in seen_inf:
+                                seen_inf.add(af)
+                                f_ev = [read_evidence_snippet(repo_root, rel_path, ln, ln, "ast_inferred_field_access")]
+                                _add_edge(
+                                    edges,
+                                    LineageEdge(
+                                        id=f"field:{af}->{cons_id}",
+                                        source=f"field:{af}",
+                                        target=cons_id,
+                                        relation="INFERRED_CONSUMES_FIELD",
+                                        provenance=ProvenanceStatus.INFERRED,
+                                        evidence=f_ev,
+                                    ),
+                                )
 
     # 2. Scan SQL models for Transformations & Downstream Tables
     sql_dir = synthetic_dir / "sql"

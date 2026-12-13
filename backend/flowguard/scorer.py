@@ -55,8 +55,36 @@ class RiskScorer:
         diff_result: SchemaDiffResult,
         lineage: LineageGraph,
         compatibility: CompatibilityReport,
+        data_origin: str = "SYNTHETIC",
     ) -> RiskPrediction:
         feats = extract_prevalidation_features(contract_name, diff_result, lineage, compatibility)
+
+        if data_origin == "REAL_OSS":
+            contribs = [
+                {
+                    "feature": fname,
+                    "value": round(feats[fname], 4),
+                    "importance": 0.0,
+                    "signal_score": 0.0,
+                }
+                for fname in FULL_FEATURES
+                if feats[fname] != 0
+            ][:6]
+            return RiskPrediction(
+                model_name="PHASE_9_GATED_NO_REAL_ML_MODEL",
+                failure_probability=0.0,
+                risk_band="GATED",
+                predicted_failure=False,
+                gated=True,
+                feature_vector=feats,
+                top_contributors=contribs,
+                pre_validation_only=True,
+                disclaimer=(
+                    "PHASE 9 GATED: Supervised ML failure prediction is disabled for real OSS contracts "
+                    "(n=10 verified outcomes < 50 threshold). Synthetic ML weights are never applied to real schemas; "
+                    "deterministic compatibility rules remain authoritative."
+                ),
+            )
 
         if self._weights is not None:
             w = self._weights

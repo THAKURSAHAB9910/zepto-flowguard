@@ -11,7 +11,7 @@ import sys
 import time
 from typing import Any, Dict, List, Optional
 
-from backend.flowguard.evidence import redact_secrets
+from backend.flowguard.evidence import redact_secrets, sanitized_subprocess_env
 from backend.flowguard.models import (
     NormalizedContract,
     NormalizedField,
@@ -49,51 +49,108 @@ def _check_python_type(value: Any, allowed_types: List[str]) -> bool:
     return False
 
 
-def validate_payload_against_contract(payload: Dict[str, Any], contract: NormalizedContract) -> List[str]:
-    """Validate a concrete JSON payload against a NormalizedContract; returns list of violation messages."""
-    errors: List[str] = []
-    if not isinstance(payload, dict):
-        return ["Payload must be a JSON object."]
+def _validate_object_scope(
+    payload: Dict[str, Any],
+    fields_by_path: Dict[str, NormalizedField],
+    prefix: str,
+    additional_properties: Optional[bool],
+    errors: List[str],
+) -> None:
+    """Recursively validate fields at `prefix` level (top-level or nested object)."""
+    scoped: Dict[str, NormalizedField] = {}
+    for path, fld in fields_by_path.items():
+        if prefix:
+            if not path.startswith(f"{prefix}."):
+                continue
+            rem = path[len(prefix) + 1 :]
+        else:
+            rem = path
+        if "." not in rem and "[]" not in rem:
+            scoped[rem] = fld
 
-    # Top-level fields (dot-depth 0)
-    top_fields: Dict[str, NormalizedField] = {
-        path: f for path, f in contract.fields.items() if "." not in path and "[]" not in path
-    }
-
-    for fname, field in top_fields.items():
+    for fname, field in scoped.items():
+        full_label = f"{prefix}.{fname}" if prefix else fname
         if field.required and fname not in payload:
-            errors.append(f"Missing required field '{fname}'")
+            errors.append(f"Missing required field '{full_label}'")
             continue
         if fname not in payload:
             continue
         val = payload[fname]
         if val is None:
             if not field.nullable:
-                errors.append(f"Field '{fname}' cannot be null")
+                errors.append(f"Field '{full_label}' cannot be null")
             continue
         if not _check_python_type(val, field.types):
-            errors.append(f"Field '{fname}' expected type {field.types}, got {type(val).__name__}")
+            errors.append(f"Field '{full_label}' expected type {field.types}, got {type(val).__name__}")
             continue
         if field.enum_values is not None and val not in field.enum_values:
-            errors.append(f"Field '{fname}' value '{val}' not in enum {field.enum_values}")
+            errors.append(f"Field '{full_label}' value '{val}' not in enum {field.enum_values}")
         c = field.constraints
         if isinstance(val, (int, float)) and not isinstance(val, bool):
             if "minimum" in c and val < c["minimum"]:
-                errors.append(f"Field '{fname}'={val} < minimum {c['minimum']}")
+                errors.append(f"Field '{full_label}'={val} < minimum {c['minimum']}")
             if "maximum" in c and val > c["maximum"]:
-                errors.append(f"Field '{fname}'={val} > maximum {c['maximum']}")
+                errors.append(f"Field '{full_label}'={val} > maximum {c['maximum']}")
         if isinstance(val, str):
             if "minLength" in c and len(val) < c["minLength"]:
-                errors.append(f"Field '{fname}' len < minLength {c['minLength']}")
+                errors.append(f"Field '{full_label}' len < minLength {c['minLength']}")
             if "maxLength" in c and len(val) > c["maxLength"]:
-                errors.append(f"Field '{fname}' len > maxLength {c['maxLength']}")
+                errors.append(f"Field '{full_label}' len > maxLength {c['maxLength']}")
             if "pattern" in c and not re.search(c["pattern"], val):
-                errors.append(f"Field '{fname}' does not match pattern {c['pattern']}")
+                errors.append(f"Field '{full_label}' does not match pattern {c['pattern']}")
+        if isinstance(val, dict) and "object" in field.types:
+            has_nested = any(p.startswith(f"{full_label}.") for p in fields_by_path)
+            if has_nested:
+                _validate_object_scope(val, fields_by_path, full_label, True, errors)
+        if isinstance(val, list) and "array" in field.types:
+            arr_prefix = f"{full_label}[]"
+            has_item_fields = any(p.startswith(f"{arr_prefix}.") for p in fields_by_path)
+            if has_item_fields:
+                for idx, item in enumerate(val):
+                    if isinstance(item, dict):
+                        _validate_object_scope(item, fields_by_path, arr_prefix, True, errors)
 
-    if contract.additional_properties is False:
-        extra = set(payload.keys()) - set(top_fields.keys())
+    if not prefix and additional_properties is False:
+        extra = set(payload.keys()) - set(scoped.keys())
         if extra:
             errors.append(f"Disallowed additionalProperties present: {sorted(extra)}")
+
+
+def _check_subschema_rule(payload: Dict[str, Any], sub: Dict[str, Any]) -> bool:
+    """Return True if payload satisfies a JSON Schema sub-rule (e.g. inside not/allOf/anyOf)."""
+    req = sub.get("required")
+    if isinstance(req, list) and not all(k in payload for k in req):
+        return False
+    props = sub.get("properties")
+    if isinstance(props, dict):
+        for k, spec in props.items():
+            if k in payload and isinstance(spec, dict) and "const" in spec and payload[k] != spec["const"]:
+                return False
+    return True
+
+
+def validate_payload_against_contract(payload: Dict[str, Any], contract: NormalizedContract) -> List[str]:
+    """Validate a concrete JSON payload against a NormalizedContract (nested + root rules)."""
+    errors: List[str] = []
+    if not isinstance(payload, dict):
+        return ["Payload must be a JSON object."]
+
+    _validate_object_scope(payload, contract.fields, "", contract.additional_properties, errors)
+
+    rc = contract.root_constraints or {}
+    if isinstance(rc.get("not"), dict) and _check_subschema_rule(payload, rc["not"]):
+        errors.append(f"Payload violates root 'not' exclusion rule: {rc['not'].get('description') or rc['not']}")
+    if isinstance(rc.get("allOf"), list):
+        for branch in rc["allOf"]:
+            if isinstance(branch, dict) and not _check_subschema_rule(payload, branch):
+                errors.append(f"Payload fails root 'allOf' branch: {branch}")
+    if isinstance(rc.get("anyOf"), list) and rc["anyOf"]:
+        if not any(isinstance(b, dict) and _check_subschema_rule(payload, b) for b in rc["anyOf"]):
+            errors.append("Payload fails all root 'anyOf' branches")
+    if isinstance(rc.get("oneOf"), list) and rc["oneOf"]:
+        hits = sum(1 for b in rc["oneOf"] if isinstance(b, dict) and _check_subschema_rule(payload, b))
+        if hits != 1:
+            errors.append(f"Payload matched {hits} root 'oneOf' branches (expected exactly 1)")
 
     return errors
 
@@ -132,29 +189,27 @@ def run_bounded_validation(
                 "data": {"msg": "hello"},
                 "data_base64": "aGVsbG8=",
             }
-            v1_has_not = "not" in v1_contract.root_constraints
-            v2_has_not = "not" in v2_contract.root_constraints
+            dual_errs_v1 = validate_payload_against_contract(dual_payload, v1_contract)
+            dual_errs_v2 = validate_payload_against_contract(dual_payload, v2_contract)
             checks.append(
                 ValidationCheck(
                     name="cloudevents_dual_data_vs_v1_schema",
-                    passed=not v1_has_not,
-                    detail="v1 schema lacked mutual-exclusion 'not' rule and accepted dual data+data_base64.",
+                    passed=len(dual_errs_v1) == 0,
+                    detail="v1 schema accepted dual data+data_base64 payload." if not dual_errs_v1 else "; ".join(dual_errs_v1),
                     blocking=False,
                 )
             )
             checks.append(
                 ValidationCheck(
                     name="cloudevents_dual_data_vs_v2_schema",
-                    passed=not v2_has_not,
-                    detail="v2 schema enforces 'not: {required: [data, data_base64]}'; dual payload is rejected (breaking tightening for legacy dual emitters)."
-                    if v2_has_not else "v2 schema accepted dual payload.",
+                    passed=len(dual_errs_v2) == 0,
+                    detail="; ".join(dual_errs_v2) if dual_errs_v2 else "v2 schema accepted dual payload.",
                     blocking=True,
                 )
             )
             sdk_dir = repo_root / "real_data" / "repos" / "cloudevents-sdk-python"
             if sdk_dir.is_dir():
-                env = os.environ.copy()
-                env["PYTHONPATH"] = str(sdk_dir / "src")
+                env = sanitized_subprocess_env({"PYTHONPATH": str(sdk_dir / "src")})
                 proc = subprocess.run(
                     [
                         sys.executable,
@@ -287,8 +342,7 @@ def run_bounded_validation(
     test_spec = ALLOWED_CONTRACT_TESTS.get(contract_name)
     if test_spec and (repo_root / test_spec[0]).is_file():
         test_rel, k_filter = test_spec
-        env = os.environ.copy()
-        env["FLOWGUARD_TARGET_VERSION"] = "v2"
+        env = sanitized_subprocess_env({"FLOWGUARD_TARGET_VERSION": "v2"})
         cmd = [sys.executable, "-m", "pytest", test_rel, "-k", k_filter, "-v", "--tb=short", "-p", "no:cacheprovider"]
         try:
             proc = subprocess.run(

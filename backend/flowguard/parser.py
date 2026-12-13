@@ -301,20 +301,40 @@ def _flatten_avro_record(
 
 def _pick_openapi_schema(doc: Dict[str, Any], schema_name: Optional[str]) -> Tuple[str, Dict[str, Any]]:
     schemas = doc.get("components", {}).get("schemas", {})
-    if not isinstance(schemas, dict) or not schemas:
-        raise ContractParseError("OpenAPI document contains no components.schemas definitions.")
-    if schema_name:
-        if schema_name not in schemas:
-            raise ContractParseError(
-                f"Schema '{schema_name}' not found in OpenAPI components.schemas. Available: {list(schemas.keys())[:25]}"
-            )
-        return schema_name, schemas[schema_name]
+    if isinstance(schemas, dict) and schemas:
+        if schema_name:
+            if schema_name not in schemas:
+                raise ContractParseError(
+                    f"Schema '{schema_name}' not found in OpenAPI components.schemas. Available: {list(schemas.keys())[:25]}"
+                )
+            return schema_name, schemas[schema_name]
 
-    for name in schemas:
-        if "response" in name.lower():
-            return name, schemas[name]
-    first_name = next(iter(schemas))
-    return first_name, schemas[first_name]
+        for name in schemas:
+            if "response" in name.lower():
+                return name, schemas[name]
+        first_name = next(iter(schemas))
+        return first_name, schemas[first_name]
+
+    # Fallback: extract inline schema from OpenAPI paths (requestBody / responses)
+    paths = doc.get("paths", {})
+    if isinstance(paths, dict):
+        for path_key, path_item in paths.items():
+            if not isinstance(path_item, dict):
+                continue
+            for method, op in path_item.items():
+                if not isinstance(op, dict):
+                    continue
+                rb_schema = op.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema")
+                if isinstance(rb_schema, dict) and ("properties" in rb_schema or "$ref" in rb_schema):
+                    return f"{method.upper()} {path_key} requestBody", rb_schema
+                for code, resp in (op.get("responses") or {}).items():
+                    if not isinstance(resp, dict):
+                        continue
+                    rs = resp.get("content", {}).get("application/json", {}).get("schema")
+                    if isinstance(rs, dict) and ("properties" in rs or "$ref" in rs):
+                        return f"{method.upper()} {path_key} ({code})", rs
+
+    raise ContractParseError("OpenAPI document contains no components.schemas or inline path schemas.")
 
 
 def _pick_json_schema_target(doc: Dict[str, Any], schema_name: Optional[str]) -> Tuple[Optional[str], Dict[str, Any]]:

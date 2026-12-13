@@ -87,3 +87,44 @@ def test_all_six_compatibility_classifications() -> None:
     assert comp4.overall_classification == CompatibilityClass.UNKNOWN
     assert lin4.unknown_edge_count > 0
     assert any(e.provenance == ProvenanceStatus.INFERRED for e in lin4.edges)
+
+
+def test_avro_alias_change_does_not_crash_and_sanitized_env_scrubs_secrets(monkeypatch: pytest.MonkeyPatch) -> None:
+    from backend.flowguard.evidence import sanitized_subprocess_env
+    from backend.flowguard.validator import validate_payload_against_contract
+
+    av1 = json.dumps({
+        "type": "record",
+        "name": "OrderEvent",
+        "fields": [{"name": "order_id", "type": "string", "aliases": ["id"]}],
+    })
+    av2 = json.dumps({
+        "type": "record",
+        "name": "OrderEvent",
+        "fields": [{"name": "order_id", "type": "string", "aliases": ["id", "legacy_order_id"]}],
+    })
+    _, _, comp_avro = _run_core(av1, av2, "order_event", fmt="avro")
+    assert comp_avro.overall_classification == CompatibilityClass.BACKWARD_COMPATIBLE
+
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-secret-1234567890")
+    monkeypatch.setenv("GITHUB_TOKEN", "ghp_testtoken123456789012345")
+    clean_env = sanitized_subprocess_env({"FLOWGUARD_TARGET_VERSION": "v2"})
+    assert "OPENAI_API_KEY" not in clean_env
+    assert "GITHUB_TOKEN" not in clean_env
+    assert clean_env["FLOWGUARD_TARGET_VERSION"] == "v2"
+
+    # Recursive nested + array validation
+    nested_schema = json.dumps({
+        "type": "object",
+        "required": ["meta"],
+        "properties": {
+            "meta": {
+                "type": "object",
+                "required": ["zone_id"],
+                "properties": {"zone_id": {"type": "string", "minLength": 3}},
+            }
+        },
+    })
+    parsed = parse_contract(nested_schema, "nested_demo", "json_schema")
+    errs = validate_payload_against_contract({"meta": {"zone_id": "x"}}, parsed)
+    assert any("meta.zone_id" in e for e in errs)

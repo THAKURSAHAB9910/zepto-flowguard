@@ -37,6 +37,9 @@ def test_real_cloudevents_pipeline_with_sdk_validation(tmp_path: Path) -> None:
     assert run["data_origin"] == "REAL_OSS"
     assert run["provenance_meta"]["repo_key"] == "cloudevents-spec"
     assert run["compatibility_report"]["overall_classification"] == "BREAKING"
+    assert run["risk_prediction"]["gated"] is True
+    assert run["risk_prediction"]["risk_band"] == "GATED"
+    assert run["risk_prediction"]["failure_probability"] == 0.0
     assert "cloudevents_json_format" in run["lineage_graph"]["affected_consumers"]
 
     # Approve and run real bounded validation (dual payload check + real cloudevents-sdk-python pytest)

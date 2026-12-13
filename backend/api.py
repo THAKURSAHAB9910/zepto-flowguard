@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend.flowguard.audit import AuditStore
-from backend.flowguard.evidence import read_evidence_snippet
+from backend.flowguard.evidence import read_evidence_snippet, resolve_safe_repo_path
 from backend.flowguard.models import AuditEvent, PipelineRun
 from backend.flowguard.parser import ContractParseError
 from backend.flowguard.scorer import RiskScorer
@@ -43,6 +43,7 @@ class ApprovalRequest(BaseModel):
     reviewer: str = Field(..., min_length=1, max_length=80)
     rationale: str = Field(..., min_length=2, max_length=500)
     acknowledged_risks: bool = False
+    fallback_payload: Optional[CreateRunRequest] = None
 
 
 def create_app(repo_root: Path = REPO_ROOT, data_dir: Path = DATA_DIR) -> FastAPI:
@@ -55,7 +56,7 @@ def create_app(repo_root: Path = REPO_ROOT, data_dir: Path = DATA_DIR) -> FastAP
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:8000", "http://127.0.0.1:8000"],
-        allow_methods=["*"],
+        allow_methods=["GET", "POST"],
         allow_headers=["*"],
     )
 
@@ -160,8 +161,8 @@ def create_app(repo_root: Path = REPO_ROOT, data_dir: Path = DATA_DIR) -> FastAP
             schema_name = req.schema_name or rec.get("schema_name")
             v1_source_path = rec["v1_path"]
             v2_source_path = rec["v2_path"]
-            v1_text = req.v1_text or (repo_root / v1_source_path).read_text(encoding="utf-8")
-            v2_text = req.v2_text or (repo_root / v2_source_path).read_text(encoding="utf-8")
+            v1_text = req.v1_text or resolve_safe_repo_path(repo_root, v1_source_path).read_text(encoding="utf-8")
+            v2_text = req.v2_text or resolve_safe_repo_path(repo_root, v2_source_path).read_text(encoding="utf-8")
             rename_map = req.rename_map or rec.get("rename_map", {})
             data_origin = "REAL_OSS"
             real_repo_key = rec["repo_key"]
@@ -185,8 +186,8 @@ def create_app(repo_root: Path = REPO_ROOT, data_dir: Path = DATA_DIR) -> FastAP
             schema_name = req.schema_name or case.get("schema_name")
             v1_source_path = case["v1_path"]
             v2_source_path = case["v2_path"]
-            v1_text = req.v1_text or (repo_root / v1_source_path).read_text(encoding="utf-8")
-            v2_text = req.v2_text or (repo_root / v2_source_path).read_text(encoding="utf-8")
+            v1_text = req.v1_text or resolve_safe_repo_path(repo_root, v1_source_path).read_text(encoding="utf-8")
+            v2_text = req.v2_text or resolve_safe_repo_path(repo_root, v2_source_path).read_text(encoding="utf-8")
             rename_map = req.rename_map or case.get("rename_map", {})
             data_origin = "SYNTHETIC"
         else:
@@ -236,9 +237,13 @@ def create_app(repo_root: Path = REPO_ROOT, data_dir: Path = DATA_DIR) -> FastAP
 
     @app.post("/api/runs/{run_id}/approve", response_model=PipelineRun)
     def approve_or_reject_run(run_id: str, req: ApprovalRequest) -> PipelineRun:
+        target_run_id = run_id
+        if audit_store.get_run(run_id) is None and req.fallback_payload is not None:
+            rehydrated = create_run(req.fallback_payload)
+            target_run_id = rehydrated.run_id
         try:
             return orchestrator.submit_approval(
-                run_id=run_id,
+                run_id=target_run_id,
                 approved=req.approved,
                 reviewer=req.reviewer,
                 rationale=req.rationale,

@@ -245,9 +245,13 @@ class FlowGuardOrchestrator:
 
             # SCORE
             run.risk_prediction = self.scorer.score(
-                contract_name, run.diff_result, run.lineage_graph, run.compatibility_report
+                contract_name,
+                run.diff_result,
+                run.lineage_graph,
+                run.compatibility_report,
+                data_origin=data_origin,
             )
-            if data_origin in ("REAL_OSS", "CUSTOM"):
+            if data_origin == "CUSTOM":
                 run.risk_prediction.disclaimer = (
                     "EXPERIMENTAL (Phase 9 Gated): Synthetic-trained ML prior shown for exploratory ranking only. "
                     "Insufficient verified real-world consumer failure labels; deterministic compatibility rules remain authoritative."

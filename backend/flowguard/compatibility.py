@@ -116,6 +116,16 @@ def _is_constraint_tightened(old_c: Dict, new_c: Dict) -> Tuple[bool, bool, str]
             tightened = True
             reasons.append(f"changed {k}: {old_c.get(k)} -> {new_c.get(k)}")
 
+    if old_c.get("aliases") != new_c.get("aliases"):
+        old_a = set(old_c.get("aliases") or [])
+        new_a = set(new_c.get("aliases") or [])
+        if old_a - new_a:
+            tightened = True
+            reasons.append(f"removed Avro aliases {sorted(old_a - new_a)}")
+        else:
+            widened = True
+            reasons.append(f"added Avro aliases {sorted(new_a - old_a)}")
+
     return tightened, widened, "; ".join(reasons) or "constraint modified"
 
 
@@ -406,6 +416,13 @@ def evaluate_compatibility(
                 CompatibilityClass.BACKWARD_COMPATIBLE,
                 "RULE_DEFAULT_CHANGED",
                 f"Default value updated on '{new_f.path}'; verify consumer fallback expectations.",
+            ))
+
+        if not candidate_verdicts:
+            candidate_verdicts.append((
+                CompatibilityClass.CONDITIONAL,
+                "RULE_METADATA_OR_CONSTRAINT_MODIFIED",
+                f"Non-structural constraint or metadata changed on '{new_f.path}'; review consumer expectations.",
             ))
 
         # Pick highest-precedence verdict for this field

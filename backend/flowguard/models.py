@@ -172,8 +172,9 @@ class CompatibilityReport(BaseModel):
 class RiskPrediction(BaseModel):
     model_name: str
     failure_probability: float
-    risk_band: str  # LOW | MEDIUM | HIGH | CRITICAL
+    risk_band: str  # LOW | MEDIUM | HIGH | CRITICAL | GATED
     predicted_failure: bool
+    gated: bool = False
     feature_vector: Dict[str, float] = Field(default_factory=dict)
     top_contributors: List[Dict[str, Any]] = Field(default_factory=list)
     pre_validation_only: bool = True

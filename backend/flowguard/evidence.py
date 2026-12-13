@@ -1,9 +1,10 @@
 """Bounded evidence retrieval and secret redaction utilities."""
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
-from typing import Optional
+from typing import Dict, Optional
 
 from backend.flowguard.models import EvidenceSnippet
 
@@ -61,3 +62,17 @@ def read_evidence_snippet(
         snippet=redact_secrets(excerpt),
         rule=rule,
     )
+
+
+def sanitized_subprocess_env(extra_env: Optional[Dict[str, str]] = None) -> Dict[str, str]:
+    """Return scrubbed environment dict without host secrets for bounded subprocess execution."""
+    blocked_tokens = ("KEY", "SECRET", "TOKEN", "PASSWORD", "CREDENTIAL", "AUTH")
+    clean_env: Dict[str, str] = {}
+    for k, v in os.environ.items():
+        if any(tok in k.upper() for tok in blocked_tokens):
+            continue
+        clean_env[k] = v
+    clean_env["PYTHONDONTWRITEBYTECODE"] = "1"
+    if extra_env:
+        clean_env.update(extra_env)
+    return clean_env

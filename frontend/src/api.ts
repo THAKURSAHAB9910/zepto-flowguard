@@ -54,7 +54,22 @@ export function createRun(payload: {
 
 export function submitApproval(
   runId: string,
-  payload: { approved: boolean; reviewer: string; rationale: string; acknowledged_risks: boolean }
+  payload: {
+    approved: boolean;
+    reviewer: string;
+    rationale: string;
+    acknowledged_risks: boolean;
+    fallback_payload?: {
+      case_id?: string;
+      real_case_id?: string;
+      contract_name?: string;
+      format?: string;
+      schema_name?: string;
+      v1_text?: string;
+      v2_text?: string;
+      rename_map?: Record<string, string>;
+    };
+  }
 ): Promise<PipelineRun> {
   return jsonFetch(`/runs/${encodeURIComponent(runId)}/approve`, {
     method: "POST",

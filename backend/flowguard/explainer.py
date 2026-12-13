@@ -140,12 +140,17 @@ def generate_grounded_explanation(
         )
 
     overall = compatibility.overall_classification
+    ml_clause = (
+        "Supervised ML prediction is GATED under Phase 9 (insufficient real consumer failure labels)."
+        if risk.gated or risk.risk_band == "GATED"
+        else f"Pre-validation ML prior ({risk.model_name}) estimates {risk.failure_probability * 100:.1f}% consumer failure risk ({risk.risk_band})."
+    )
     summary = (
         f"Deterministic compatibility verdict is {overall.value} across {len(compatibility.field_results)} changed field(s). "
         f"Static lineage discovered {len(lineage.affected_consumers)} consumer(s), {len(lineage.affected_tables)} downstream table(s), "
         f"and {len(lineage.affected_tests)} test(s) (edges: {lineage.confirmed_edge_count} CONFIRMED, "
         f"{lineage.inferred_edge_count} INFERRED, {lineage.unknown_edge_count} UNKNOWN). "
-        f"Pre-validation ML model ({risk.model_name}) estimates {risk.failure_probability * 100:.1f}% consumer failure risk ({risk.risk_band})."
+        f"{ml_clause}"
     )
 
     return ExplanationResult(

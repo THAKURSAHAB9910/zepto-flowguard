@@ -110,3 +110,23 @@ def test_unsupported_format_rejected_with_422(tmp_path: Path) -> None:
     )
     assert r.status_code == 422
     assert "Unsupported contract format" in r.json()["detail"]
+
+
+def test_stateless_approve_rehydrates_on_cold_start(tmp_path: Path) -> None:
+    app = create_app(repo_root=Path(__file__).resolve().parents[1], data_dir=tmp_path)
+    client = TestClient(app)
+
+    r_app = client.post(
+        "/api/runs/fg-coldstart-missing/approve",
+        json={
+            "approved": True,
+            "reviewer": "vercel-reviewer",
+            "rationale": "Stateless cold-start verification",
+            "acknowledged_risks": True,
+            "fallback_payload": {"case_id": "case-1-optional-addition"},
+        },
+    )
+    assert r_app.status_code == 200
+    fin = r_app.json()
+    assert fin["current_state"] == "REPORT"
+    assert fin["validation"]["overall_passed"] is True
