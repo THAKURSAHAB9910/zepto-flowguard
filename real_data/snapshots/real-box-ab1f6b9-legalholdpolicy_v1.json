@@ -1,0 +1,236 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Box Platform API :: LegalHoldPolicy",
+    "version": "ab1f6b9^"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "LegalHoldPolicy": {
+        "description": "Legal Hold Policy information describes the basic\ncharacteristics of the Policy, such as name, description,\nand filter dates.",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/LegalHoldPolicy--Mini"
+          },
+          {
+            "properties": {
+              "policy_name": {
+                "description": "Name of the legal hold policy.",
+                "type": "string",
+                "example": "Policy 4",
+                "maxLength": 254
+              },
+              "description": {
+                "description": "Description of the legal hold policy. Optional\nproperty with a 500 character limit.",
+                "type": "string",
+                "example": "Postman created policy",
+                "maxLength": 500
+              },
+              "status": {
+                "description": "Possible values:\n* 'active' - the policy is not in a transition state.\n* 'applying' - that the policy is in the process of\n  being applied.\n* 'releasing' - that the process is in the process\n  of being released.\n* 'released' - the policy is no longer active.",
+                "type": "string",
+                "example": "active",
+                "enum": [
+                  "active",
+                  "applying",
+                  "releasing",
+                  "released"
+                ]
+              },
+              "assignment_counts": {
+                "description": "Counts of assignments within a legal hold policy by item type.",
+                "type": "object",
+                "properties": {
+                  "user": {
+                    "description": "The number of users this policy is applied to with the `access` type assignment.",
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 1
+                  },
+                  "folder": {
+                    "description": "The number of folders this policy is applied to.",
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 2
+                  },
+                  "file": {
+                    "description": "The number of files this policy is applied to.",
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 3
+                  },
+                  "file_version": {
+                    "description": "The number of file versions this policy is applied to.",
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 4
+                  },
+                  "ownership": {
+                    "description": "The number of users this policy is applied to with the `ownership` type assignment.",
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 5
+                  },
+                  "interactions": {
+                    "description": "The number of users this policy is applied to with the `interactions` type assignment.",
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 6
+                  }
+                }
+              },
+              "created_by": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/User--Mini"
+                  },
+                  {
+                    "description": "The user who created the legal hold policy object."
+                  }
+                ]
+              },
+              "created_at": {
+                "description": "When the legal hold policy object was created.",
+                "type": "string",
+                "format": "date-time",
+                "example": "2012-12-12T10:53:43-08:00"
+              },
+              "modified_at": {
+                "description": "When the legal hold policy object was modified.\nDoes not update when assignments are added or removed.",
+                "type": "string",
+                "format": "date-time",
+                "example": "2012-12-12T10:53:43-08:00"
+              },
+              "deleted_at": {
+                "description": "When the policy release request was sent. (Because\nit can take time for a policy to fully delete, this\nisn't quite the same time that the policy is fully deleted).\n\nIf `null`, the policy was not deleted.",
+                "type": "string",
+                "format": "date-time",
+                "example": "2012-12-12T10:53:43-08:00"
+              },
+              "filter_started_at": {
+                "description": "User-specified, optional date filter applies to\nCustodian assignments only.",
+                "type": "string",
+                "format": "date-time",
+                "example": "2012-12-12T10:53:43-08:00"
+              },
+              "filter_ended_at": {
+                "description": "User-specified, optional date filter applies to\nCustodian assignments only.",
+                "type": "string",
+                "format": "date-time",
+                "example": "2012-12-12T10:53:43-08:00"
+              },
+              "release_notes": {
+                "description": "Optional notes about why the policy was created.",
+                "type": "string",
+                "example": "Example",
+                "maxLength": 500
+              }
+            }
+          }
+        ],
+        "title": "Legal hold policy",
+        "x-box-resource-id": "legal_hold_policy",
+        "x-box-tag": "legal_hold_policies",
+        "x-box-variant": "standard"
+      },
+      "LegalHoldPolicy--Mini": {
+        "description": "A mini legal hold policy.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The unique identifier for this legal hold policy.",
+            "type": "string",
+            "example": "11446498"
+          },
+          "type": {
+            "description": "The value will always be `legal_hold_policy`.",
+            "type": "string",
+            "example": "legal_hold_policy",
+            "enum": [
+              "legal_hold_policy"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "title": "Legal hold policy (Mini)",
+        "x-box-resource-id": "legal_hold_policy--mini",
+        "x-box-tag": "legal_hold_policies",
+        "x-box-variant": "mini",
+        "x-box-variants": [
+          "mini",
+          "standard"
+        ]
+      },
+      "User--Mini": {
+        "description": "A mini representation of a user, as can be returned when nested within other\nresources.",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/User--Base"
+          },
+          {
+            "properties": {
+              "name": {
+                "description": "The display name of this user.",
+                "type": "string",
+                "example": "Aaron Levie",
+                "maxLength": 50,
+                "nullable": false
+              },
+              "login": {
+                "description": "The primary email address of this user.",
+                "type": "string",
+                "format": "email",
+                "example": "ceo@example.com",
+                "nullable": false
+              }
+            }
+          }
+        ],
+        "title": "User (Mini)",
+        "x-box-resource-id": "user--mini",
+        "x-box-tag": "users",
+        "x-box-variant": "mini"
+      },
+      "User--Base": {
+        "description": "A mini representation of a user, used when\nnested within another resource.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The unique identifier for this user.",
+            "type": "string",
+            "example": "11446498"
+          },
+          "type": {
+            "description": "The value will always be `user`.",
+            "type": "string",
+            "example": "user",
+            "enum": [
+              "user"
+            ],
+            "nullable": false
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "title": "User (Base)",
+        "x-box-resource-id": "user--base",
+        "x-box-tag": "users",
+        "x-box-variant": "base",
+        "x-box-variants": [
+          "base",
+          "mini",
+          "standard",
+          "full"
+        ]
+      }
+    }
+  }
+}

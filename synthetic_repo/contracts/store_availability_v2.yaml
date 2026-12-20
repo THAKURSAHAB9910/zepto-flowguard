@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: Synthetic Store Availability API
+  version: "2.0.0"
+  description: SYNTHETIC dark-store serviceability API v2 (adds optional surge_eta_buffer_min).
+paths:
+  /v1/stores/{dark_store_id}/availability:
+    get:
+      operationId: getStoreAvailability
+      responses:
+        "200":
+          description: Current store availability
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreAvailabilityResponse"
+components:
+  schemas:
+    StoreAvailabilityResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - dark_store_id
+        - is_serviceable
+        - active_pickers
+        - eta_minutes
+      properties:
+        dark_store_id:
+          type: string
+        is_serviceable:
+          type: boolean
+        active_pickers:
+          type: integer
+          minimum: 0
+        eta_minutes:
+          type: integer
+          minimum: 3
+          maximum: 60
+        congestion_level:
+          type: string
+          enum: ["low", "medium", "high", "critical"]
+          default: "low"
+        surge_eta_buffer_min:
+          type: integer
+          nullable: true
+          default: 0
+          minimum: 0

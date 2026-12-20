@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "synthetic://zepto-flowguard/contracts/product_catalogue/v2",
+  "title": "SyntheticProductCatalogueEvent",
+  "description": "SYNTHETIC quick-commerce SKU catalogue contract v2 (adds optional shelf_life_hours).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sku_id", "title", "category", "mrp_paise", "is_perishable", "updated_at"],
+  "properties": {
+    "sku_id": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 64,
+      "description": "Unique synthetic SKU identifier"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "category": {
+      "type": "string",
+      "enum": ["dairy", "fresh_produce", "staples", "beverages", "snacks", "household"]
+    },
+    "mrp_paise": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 10000000
+    },
+    "is_perishable": {
+      "type": "boolean"
+    },
+    "brand_name": {
+      "type": ["string", "null"],
+      "default": null
+    },
+    "storage_zone": {
+      "type": "string",
+      "enum": ["ambient", "chilled", "frozen"],
+      "default": "ambient"
+    },
+    "shelf_life_hours": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "default": null,
+      "description": "Optional synthetic shelf-life metadata added in v2"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

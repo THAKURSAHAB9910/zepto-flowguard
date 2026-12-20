@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "synthetic://zepto-flowguard/contracts/notifications_event/v1",
+  "title": "SyntheticNotificationDispatchEvent",
+  "description": "SYNTHETIC customer notification dispatch contract v1.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["notification_id", "order_id", "customer_id", "channel", "template_key", "sent_at"],
+  "properties": {
+    "notification_id": { "type": "string" },
+    "order_id": { "type": "string" },
+    "customer_id": { "type": "string" },
+    "channel": { "type": "string", "enum": ["push", "sms", "whatsapp"] },
+    "template_key": { "type": "string" },
+    "promo_bucket_tag": { "type": ["string", "null"], "default": null },
+    "routing_zone_code": { "type": ["string", "null"], "default": null },
+    "sent_at": { "type": "string" }
+  }
+}

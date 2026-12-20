@@ -1,0 +1,276 @@
+{
+  "quarantine_status": "SYNTHETIC_STRESS_TEST_ONLY",
+  "not_real_production_evidence": true,
+  "quarantine_note": "Synthetic benchmark generated from simulated quick-commerce priors. Kept strictly separate from real_data/real_eval_report.json; do not cite as real-world predictive accuracy.",
+  "documentation": {
+    "synthetic_label_notice": "100% synthetic dataset generated from domain-grounded quick-commerce simulation priors. Does not represent Zepto production telemetry or real incidents.",
+    "prediction_target": "causes_consumer_failure (binary: >= 1 downstream consumer compatibility break)",
+    "leakage_guard": "Features strictly reflect pre-validation contract diff, static lineage graph, and pre-change contract family priors. Evaluation uses GroupKFold by contract_family so test families are unseen during training.",
+    "label_generation_assumptions": [
+      "Incompatible type changes and tightened required/nullability on consumed fields strongly increase failure odds.",
+      "Schema-ambiguous changes (CONDITIONAL/UNKNOWN, renames, relaxed constraints) fail primarily when consumer count, criticality, transformation complexity, or unknown lineage ratio are elevated.",
+      "Additive optional changes with zero breaking signals have low baseline failure probability unless unknown dynamic lineage is high.",
+      "6% symmetric stochastic noise models uncaptured runtime edge cases and undocumented hotfixes."
+    ],
+    "limitations": [
+      "Synthetic feature distributions and logit weights are hand-designed approximations rather than historical incident logs.",
+      "Performance metrics reflect generalization across synthetic contract families under the simulated data-generating process."
+    ]
+  },
+  "dataset_summary": {
+    "total_samples": 1200,
+    "positive_rate": 0.5725,
+    "negative_rate": 0.4275,
+    "contract_families": 12,
+    "cv_strategy": "4-fold GroupKFold grouped by contract_family (leakage-safe)"
+  },
+  "models": {
+    "deterministic_rule_baseline": {
+      "precision": 0.7619,
+      "recall": 0.6055,
+      "f1": 0.6748,
+      "pr_auc": 0.7201,
+      "brier_score": 0.2278,
+      "confusion_matrix": [
+        [
+          383,
+          130
+        ],
+        [
+          271,
+          416
+        ]
+      ]
+    },
+    "schema_only_logistic_regression": {
+      "precision": 0.7205,
+      "recall": 0.7918,
+      "f1": 0.7545,
+      "pr_auc": 0.762,
+      "brier_score": 0.1976,
+      "confusion_matrix": [
+        [
+          302,
+          211
+        ],
+        [
+          143,
+          544
+        ]
+      ]
+    },
+    "schema_only_random_forest": {
+      "precision": 0.7297,
+      "recall": 0.7467,
+      "f1": 0.7381,
+      "pr_auc": 0.766,
+      "brier_score": 0.2001,
+      "confusion_matrix": [
+        [
+          323,
+          190
+        ],
+        [
+          174,
+          513
+        ]
+      ]
+    },
+    "compatibility_lineage_logistic_regression": {
+      "precision": 0.7696,
+      "recall": 0.8268,
+      "f1": 0.7972,
+      "pr_auc": 0.8484,
+      "brier_score": 0.1653,
+      "confusion_matrix": [
+        [
+          343,
+          170
+        ],
+        [
+          119,
+          568
+        ]
+      ]
+    },
+    "compatibility_lineage_random_forest": {
+      "precision": 0.7687,
+      "recall": 0.837,
+      "f1": 0.8014,
+      "pr_auc": 0.8442,
+      "brier_score": 0.1663,
+      "confusion_matrix": [
+        [
+          340,
+          173
+        ],
+        [
+          112,
+          575
+        ]
+      ]
+    },
+    "compatibility_lineage_hist_gradient_boosting": {
+      "precision": 0.7642,
+      "recall": 0.8253,
+      "f1": 0.7936,
+      "pr_auc": 0.842,
+      "brier_score": 0.1732,
+      "confusion_matrix": [
+        [
+          338,
+          175
+        ],
+        [
+          120,
+          567
+        ]
+      ]
+    }
+  },
+  "ablations": {
+    "full_rf": {
+      "precision": 0.7687,
+      "recall": 0.837,
+      "f1": 0.8014,
+      "pr_auc": 0.8442,
+      "brier_score": 0.1663,
+      "confusion_matrix": [
+        [
+          340,
+          173
+        ],
+        [
+          112,
+          575
+        ]
+      ]
+    },
+    "without_lineage_rf": {
+      "precision": 0.7297,
+      "recall": 0.7467,
+      "f1": 0.7381,
+      "pr_auc": 0.766,
+      "brier_score": 0.2001,
+      "confusion_matrix": [
+        [
+          323,
+          190
+        ],
+        [
+          174,
+          513
+        ]
+      ]
+    },
+    "without_historical_priors_rf": {
+      "precision": 0.7733,
+      "recall": 0.8341,
+      "f1": 0.8025,
+      "pr_auc": 0.842,
+      "brier_score": 0.1676,
+      "confusion_matrix": [
+        [
+          345,
+          168
+        ],
+        [
+          114,
+          573
+        ]
+      ]
+    },
+    "without_deterministic_signals_rf": {
+      "precision": 0.7455,
+      "recall": 0.8486,
+      "f1": 0.7937,
+      "pr_auc": 0.8357,
+      "brier_score": 0.1754,
+      "confusion_matrix": [
+        [
+          314,
+          199
+        ],
+        [
+          104,
+          583
+        ]
+      ]
+    },
+    "lineage_and_history_only_rf": {
+      "precision": 0.6719,
+      "recall": 0.8049,
+      "f1": 0.7325,
+      "pr_auc": 0.7646,
+      "brier_score": 0.2052,
+      "confusion_matrix": [
+        [
+          243,
+          270
+        ],
+        [
+          134,
+          553
+        ]
+      ]
+    }
+  },
+  "selected_model": {
+    "name": "logistic_regression_full",
+    "metrics": {
+      "precision": 0.7696,
+      "recall": 0.8268,
+      "f1": 0.7972,
+      "pr_auc": 0.8484,
+      "brier_score": 0.1653,
+      "confusion_matrix": [
+        [
+          343,
+          170
+        ],
+        [
+          119,
+          568
+        ]
+      ]
+    },
+    "gradient_boosting_justified": false,
+    "justification_note": "HistGradientBoosting did not materially outperform Random Forest/Logistic Regression; retained simplest competitive model.",
+    "feature_importances": {
+      "deterministic_breaking_signal": 0.1964,
+      "max_consumer_criticality": 0.1299,
+      "deterministic_conditional_or_unknown": 0.1152,
+      "affected_consumer_count": 0.0978,
+      "transformation_complexity": 0.0957,
+      "unknown_lineage_ratio": 0.0935,
+      "type_change_severity": 0.0783,
+      "required_nullability_delta": 0.0708,
+      "enum_narrowing_count": 0.0246,
+      "lineage_depth": 0.0189,
+      "mean_consumer_criticality": 0.0176,
+      "historical_failure_rate": 0.015,
+      "changed_field_count": 0.0136,
+      "explicit_rename_count": 0.0119,
+      "added_field_count": 0.0112,
+      "contract_change_frequency": 0.0057,
+      "constraint_tightening_count": 0.0027,
+      "removed_field_count": 0.0013
+    }
+  },
+  "error_analysis": {
+    "false_positives_count": 170,
+    "false_negatives_count": 119,
+    "fp_top_archetypes": {
+      "req_null_tighten": 40,
+      "optional_add": 32,
+      "type_break": 32
+    },
+    "fn_top_archetypes": {
+      "optional_add": 63,
+      "rename_or_enum": 19,
+      "constraint_or_relax": 15
+    },
+    "fp_mean_consumer_count": 2.52,
+    "fn_mean_unknown_ratio": 0.105
+  }
+}

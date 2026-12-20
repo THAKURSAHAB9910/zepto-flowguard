@@ -1,0 +1,102 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Box Platform API :: SignRequestCreateSigner",
+    "version": "3c596af^"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "SignRequestCreateSigner": {
+        "description": "The schema for a Signer object used in\nfor creating a Box Sign request object.",
+        "type": "object",
+        "properties": {
+          "email": {
+            "description": "Email address of the signer.\nThe email address of the signer is required when making signature requests, except when using templates that are configured to include emails.",
+            "type": "string",
+            "example": "example@gmail.com",
+            "nullable": true
+          },
+          "role": {
+            "description": "Defines the role of the signer in the signature request. A `signer`\nmust sign the document and an `approver` must approve the document. A\n`final_copy_reader` only receives the final signed document and signing\nlog.",
+            "type": "string",
+            "example": "signer",
+            "default": "signer",
+            "enum": [
+              "signer",
+              "approver",
+              "final_copy_reader"
+            ]
+          },
+          "is_in_person": {
+            "description": "Used in combination with an embed URL for a sender. After the\nsender signs, they are redirected to the next `in_person` signer.",
+            "type": "boolean",
+            "example": true
+          },
+          "order": {
+            "description": "Order of the signer.",
+            "type": "integer",
+            "example": 2,
+            "minimum": 0
+          },
+          "embed_url_external_user_id": {
+            "description": "User ID for the signer in an external application responsible\nfor authentication when accessing the embed URL.",
+            "type": "string",
+            "example": "1234",
+            "nullable": true
+          },
+          "redirect_url": {
+            "description": "The URL that a signer will be redirected\nto after signing a document. Defining this URL\noverrides default or global redirect URL\nsettings for a specific signer.\nIf no declined redirect URL is specified,\nthis URL will be used for decline actions as well.",
+            "type": "string",
+            "example": "https://example.com",
+            "nullable": true
+          },
+          "declined_redirect_url": {
+            "description": "The URL that a signer will be redirect\nto after declining to sign a document.\nDefining this URL overrides default or global\ndeclined redirect URL settings for a specific signer.",
+            "type": "string",
+            "example": "https://declined-example.com",
+            "nullable": true
+          },
+          "login_required": {
+            "description": "If set to true, the signer will need to log in to a Box account\nbefore signing the request. If the signer does not have\nan existing account, they will have the option to create\na free Box account.",
+            "type": "boolean",
+            "example": true,
+            "nullable": true
+          },
+          "verification_phone_number": {
+            "description": "If set, this phone number will be used to verify the signer\nvia two-factor authentication before they are able to sign the document.\nCannot be selected in combination with `login_required`.",
+            "type": "string",
+            "example": "6314578901",
+            "nullable": true
+          },
+          "password": {
+            "description": "If set, the signer is required to enter the password before they are able\nto sign a document. This field is write only.",
+            "type": "string",
+            "example": "SecretPassword123",
+            "nullable": true,
+            "writeOnly": true
+          },
+          "signer_group_id": {
+            "description": "If set, signers who have the same value will be assigned to the same input and to the same signer group.\nA signer group is not a Box Group. It is an entity that belongs to a Sign Request and can only be\nused/accessed within this Sign Request. A signer group is expected to have more than one signer.\nIf the provided value is only used for one signer, this value will be ignored and request will be handled\nas it was intended for an individual signer. The value provided can be any string and only used to\ndetermine which signers belongs to same group. A successful response will provide a generated UUID value\ninstead for signers in the same signer group.",
+            "type": "string",
+            "example": "cd4ff89-8fc1-42cf-8b29-1890dedd26d7",
+            "nullable": true
+          },
+          "suppress_notifications": {
+            "description": "If true, no emails about the sign request are sent.\nThe `embed_url_external_user_id` parameter is required when using\n`suppress_notifications` for a signer.",
+            "type": "boolean",
+            "example": false,
+            "nullable": true
+          },
+          "language": {
+            "description": "The language of the user, formatted in modified version of the\n[ISO 639-1](https://developer.box.com/guides/api-calls/language-codes) format.",
+            "type": "string",
+            "example": "en",
+            "nullable": true
+          }
+        },
+        "title": "Signer fields used to create a Box Sign request object."
+      }
+    }
+  }
+}

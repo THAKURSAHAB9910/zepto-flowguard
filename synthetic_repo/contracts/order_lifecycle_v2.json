@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "synthetic://zepto-flowguard/contracts/order_lifecycle/v2",
+  "title": "SyntheticOrderLifecycleEvent",
+  "description": "SYNTHETIC quick-commerce order lifecycle event v2 (makes dark_store_id and substitution_policy required and non-nullable).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["order_id", "customer_id", "dark_store_id", "status", "total_paise", "substitution_policy", "items", "created_at"],
+  "properties": {
+    "order_id": { "type": "string", "minLength": 6 },
+    "customer_id": { "type": "string" },
+    "dark_store_id": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Made required and non-nullable in v2"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PLACED", "PACKING", "DISPATCHED", "DELIVERED", "CANCELLED"]
+    },
+    "total_paise": { "type": "integer", "minimum": 0 },
+    "substitution_policy": {
+      "type": "string",
+      "enum": ["CALL_CUSTOMER", "BEST_MATCH", "REFUND_ONLY"]
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sku_id", "qty", "unit_price_paise"],
+        "properties": {
+          "sku_id": { "type": "string" },
+          "qty": { "type": "integer", "minimum": 1 },
+          "unit_price_paise": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "created_at": { "type": "string" }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "synthetic_disclaimer": "All demo cases are 100% synthetic quick-commerce simulations for ZEPTO FLOWGUARD. No Zepto internal access or production data.",
+  "demo_cases": [
+    {
+      "id": "case-1-optional-addition",
+      "title": "Case 1: Compatible Optional Field Addition (Product Catalogue)",
+      "domain": "product_catalogue",
+      "contract_name": "product_catalogue",
+      "format": "json_schema",
+      "v1_path": "synthetic_repo/contracts/product_catalogue_v1.json",
+      "v2_path": "synthetic_repo/contracts/product_catalogue_v2.json",
+      "description": "Adds optional nullable field shelf_life_hours with default null to SyntheticProductCatalogueEvent.",
+      "expected_behavior": "Backward compatible (non-breaking) additive schema change; existing consumers ignore unknown/optional attribute safely.",
+      "rename_map": {},
+      "sample_payloads_v1": [
+        {
+          "sku_id": "SKU-MILK-500",
+          "title": "Synthetic Farm Toned Milk 500ml",
+          "category": "dairy",
+          "mrp_paise": 2900,
+          "is_perishable": true,
+          "brand_name": "DemoDairy",
+          "storage_zone": "chilled",
+          "updated_at": "2026-12-14T10:00:00Z"
+        }
+      ],
+      "sample_payloads_v2": [
+        {
+          "sku_id": "SKU-MILK-500",
+          "title": "Synthetic Farm Toned Milk 500ml",
+          "category": "dairy",
+          "mrp_paise": 2900,
+          "is_perishable": true,
+          "brand_name": "DemoDairy",
+          "storage_zone": "chilled",
+          "shelf_life_hours": 48,
+          "updated_at": "2026-12-14T10:05:00Z"
+        }
+      ]
+    },
+    {
+      "id": "case-2-breaking-type-change",
+      "title": "Case 2: Breaking Type Change (Pricing Quote OpenAPI)",
+      "domain": "pricing",
+      "contract_name": "pricing_quote",
+      "format": "openapi",
+      "schema_name": "PricingQuoteResponse",
+      "v1_path": "synthetic_repo/contracts/pricing_quote_v1.yaml",
+      "v2_path": "synthetic_repo/contracts/pricing_quote_v2.yaml",
+      "description": "Changes PricingQuoteResponse.unit_price_paise from integer to string in OpenAPI 3.0 spec.",
+      "expected_behavior": "Breaking change across downstream billing calculator, cart checkout service, and SQL revenue rollup.",
+      "rename_map": {},
+      "sample_payloads_v1": [
+        {
+          "quote_id": "QT-9001",
+          "unit_price_paise": 4900,
+          "delivery_fee_paise": 1500,
+          "surge_multiplier": 1.2,
+          "currency": "INR",
+          "discount_breakdown": {
+            "coupon_code": "SYNTH10",
+            "discount_paise": 500
+          }
+        }
+      ],
+      "sample_payloads_v2": [
+        {
+          "quote_id": "QT-9001",
+          "unit_price_paise": "49.00",
+          "delivery_fee_paise": 1500,
+          "surge_multiplier": 1.2,
+          "currency": "INR",
+          "discount_breakdown": {
+            "coupon_code": "SYNTH10",
+            "discount_paise": 500
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-3-required-nullability",
+      "title": "Case 3: Required & Nullability Change Across Multiple Consumers (Order Lifecycle)",
+      "domain": "order_lifecycle",
+      "contract_name": "order_lifecycle",
+      "format": "json_schema",
+      "v1_path": "synthetic_repo/contracts/order_lifecycle_v1.json",
+      "v2_path": "synthetic_repo/contracts/order_lifecycle_v2.json",
+      "description": "Tightens dark_store_id and substitution_policy from optional/nullable to required non-nullable fields.",
+      "expected_behavior": "Breaking change impacting Inventory Allocator, Delivery Dispatch, Notification Dispatcher, and fct_orders SQL pipeline.",
+      "rename_map": {},
+      "sample_payloads_v1": [
+        {
+          "order_id": "ORD-100045",
+          "customer_id": "CUST-881",
+          "dark_store_id": null,
+          "status": "PLACED",
+          "total_paise": 14500,
+          "substitution_policy": null,
+          "items": [
+            { "sku_id": "SKU-MILK-500", "qty": 2, "unit_price_paise": 2900 }
+          ],
+          "created_at": "2026-12-14T10:10:00Z"
+        }
+      ],
+      "sample_payloads_v2": [
+        {
+          "order_id": "ORD-100045",
+          "customer_id": "CUST-881",
+          "dark_store_id": "DS-BLR-04",
+          "status": "PLACED",
+          "total_paise": 14500,
+          "substitution_policy": "BEST_MATCH",
+          "items": [
+            { "sku_id": "SKU-MILK-500", "qty": 2, "unit_price_paise": 2900 }
+          ],
+          "created_at": "2026-12-14T10:10:00Z"
+        }
+      ]
+    },
+    {
+      "id": "case-4-ambiguous-lineage",
+      "title": "Case 4: Incomplete & Ambiguous Lineage (Notifications Event)",
+      "domain": "notifications",
+      "contract_name": "notifications_event",
+      "format": "json_schema",
+      "v1_path": "synthetic_repo/contracts/notifications_event_v1.json",
+      "v2_path": "synthetic_repo/contracts/notifications_event_v2.json",
+      "description": "Replaces optional promo_bucket_tag with campaign_segment_code in an open schema where consumers use dynamic payload.get(dynamic_attr) and SQL SELECT *.",
+      "expected_behavior": "Flags INFERRED and UNKNOWN lineage edges and classifies compatibility as UNKNOWN rather than fabricating safety.",
+      "rename_map": {},
+      "sample_payloads_v1": [
+        {
+          "notification_id": "NTF-501",
+          "order_id": "ORD-100045",
+          "customer_id": "CUST-881",
+          "channel": "push",
+          "template_key": "order_dispatched",
+          "promo_bucket_tag": "WEEKEND_FRESH",
+          "routing_zone_code": "BLR-SOUTH-2",
+          "sent_at": "2026-12-14T10:12:00Z"
+        }
+      ],
+      "sample_payloads_v2": [
+        {
+          "notification_id": "NTF-501",
+          "order_id": "ORD-100045",
+          "customer_id": "CUST-881",
+          "channel": "push",
+          "template_key": "order_dispatched",
+          "campaign_segment_code": "SEG-A1",
+          "routing_zone_code": "BLR-SOUTH-2",
+          "sent_at": "2026-12-14T10:12:00Z"
+        }
+      ]
+    }
+  ]
+}

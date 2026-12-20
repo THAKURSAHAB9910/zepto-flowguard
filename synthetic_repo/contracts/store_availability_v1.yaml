@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Synthetic Store Availability API
+  version: "1.0.0"
+  description: SYNTHETIC dark-store serviceability and slot availability API for ZEPTO FLOWGUARD.
+paths:
+  /v1/stores/{dark_store_id}/availability:
+    get:
+      operationId: getStoreAvailability
+      responses:
+        "200":
+          description: Current store availability
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreAvailabilityResponse"
+components:
+  schemas:
+    StoreAvailabilityResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - dark_store_id
+        - is_serviceable
+        - active_pickers
+        - eta_minutes
+      properties:
+        dark_store_id:
+          type: string
+        is_serviceable:
+          type: boolean
+        active_pickers:
+          type: integer
+          minimum: 0
+        eta_minutes:
+          type: integer
+          minimum: 3
+          maximum: 60
+        congestion_level:
+          type: string
+          enum: ["low", "medium", "high"]
+          default: "low"

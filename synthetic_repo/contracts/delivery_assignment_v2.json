@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "synthetic://zepto-flowguard/contracts/delivery_assignment/v2",
+  "title": "SyntheticDeliveryAssignmentEvent",
+  "description": "SYNTHETIC rider dispatch and delivery assignment contract v2 (renames batch_sequence -> drop_sequence_idx with explicit mapping).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assignment_id", "order_id", "dark_store_id", "rider_id", "eta_seconds", "assigned_at"],
+  "properties": {
+    "assignment_id": { "type": "string" },
+    "order_id": { "type": "string" },
+    "dark_store_id": { "type": "string" },
+    "rider_id": { "type": "string" },
+    "eta_seconds": { "type": "integer", "minimum": 60, "maximum": 3600 },
+    "drop_sequence_idx": { "type": ["integer", "null"], "default": null },
+    "assigned_at": { "type": "string" }
+  }
+}

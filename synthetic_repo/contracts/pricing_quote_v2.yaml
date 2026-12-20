@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Synthetic Pricing Quote API
+  version: "2.0.0"
+  description: SYNTHETIC cart & SKU pricing quote contract v2 (breaks unit_price_paise type integer -> string).
+paths:
+  /v1/pricing/quote:
+    post:
+      operationId: calculateCartQuote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PricingQuoteRequest"
+      responses:
+        "200":
+          description: Calculated cart pricing quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PricingQuoteResponse"
+components:
+  schemas:
+    PricingQuoteRequest:
+      type: object
+      required: [cart_id, dark_store_id, sku_ids]
+      properties:
+        cart_id:
+          type: string
+        dark_store_id:
+          type: string
+        sku_ids:
+          type: array
+          items:
+            type: string
+    PricingQuoteResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - quote_id
+        - unit_price_paise
+        - delivery_fee_paise
+        - surge_multiplier
+        - currency
+      properties:
+        quote_id:
+          type: string
+        unit_price_paise:
+          type: string
+          description: BREAKING CHANGE - switched from integer paise to formatted decimal string
+        delivery_fee_paise:
+          type: integer
+          minimum: 0
+        surge_multiplier:
+          type: number
+          minimum: 1.0
+          maximum: 3.0
+        currency:
+          type: string
+          enum: ["INR"]
+        discount_breakdown:
+          type: object
+          nullable: true
+          properties:
+            coupon_code:
+              type: string
+              nullable: true
+            discount_paise:
+              type: integer
+              minimum: 0

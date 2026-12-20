@@ -1,0 +1,1 @@
+# Synthetic quick-commerce services.

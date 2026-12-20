@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "synthetic://zepto-flowguard/contracts/inventory_snapshot/v1",
+  "title": "SyntheticInventorySnapshot",
+  "description": "SYNTHETIC dark-store inventory snapshot v1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["snapshot_id", "dark_store_id", "sku_id", "available_qty", "reserved_qty", "captured_at"],
+  "properties": {
+    "snapshot_id": { "type": "string" },
+    "dark_store_id": { "type": "string", "pattern": "^DS-[A-Z0-9-]+$" },
+    "sku_id": { "type": "string" },
+    "available_qty": { "type": "integer", "minimum": 0 },
+    "reserved_qty": { "type": "integer", "minimum": 0 },
+    "bin_location": { "type": ["string", "null"], "default": null },
+    "captured_at": { "type": "string" }
+  }
+}

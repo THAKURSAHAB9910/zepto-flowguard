@@ -1,0 +1,102 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Box Platform API :: UploadSession",
+    "version": "933ec4c^"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "UploadSession": {
+        "description": "An upload session for chunk uploading a file.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The unique identifier for this session.",
+            "type": "string",
+            "example": "F971964745A5CD0C001BBE4E58196BFD"
+          },
+          "type": {
+            "description": "The value will always be `upload_session`.",
+            "type": "string",
+            "example": "upload_session",
+            "enum": [
+              "upload_session"
+            ]
+          },
+          "session_expires_at": {
+            "description": "The date and time when this session expires.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2012-12-12T10:53:43-08:00"
+          },
+          "part_size": {
+            "description": "The  size in bytes that must be used for all parts of of the\nupload.\n\nOnly the last part is allowed to be of a smaller size.",
+            "type": "integer",
+            "format": "int64",
+            "example": 1024
+          },
+          "total_parts": {
+            "description": "The total number of parts expected in this upload session,\nas determined by the file size and part size.",
+            "type": "integer",
+            "format": "int32",
+            "example": 1000
+          },
+          "num_parts_processed": {
+            "description": "The number of parts that have been uploaded and processed\nby the server. This starts at `0`.\n\nWhen committing a file files, inspecting this property can\nprovide insight if all parts have been uploaded correctly.",
+            "type": "integer",
+            "format": "int32",
+            "example": 455
+          },
+          "session_endpoints": {
+            "allOf": [
+              {
+                "title": "Session endpoints",
+                "description": "A list of endpoints for a chunked upload session.",
+                "type": "object",
+                "properties": {
+                  "upload_part": {
+                    "description": "The URL to upload parts to.",
+                    "type": "string",
+                    "example": "https://{box-upload-server}/api/2.0/files/upload_sessions/F971964745A5CD0C001BBE4E58196BFD"
+                  },
+                  "commit": {
+                    "description": "The URL used to commit the file.",
+                    "type": "string",
+                    "example": "https://{box-upload-server}/api/2.0/files/upload_sessions/F971964745A5CD0C001BBE4E58196BFD/commit"
+                  },
+                  "abort": {
+                    "description": "The URL for used to abort the session.",
+                    "type": "string",
+                    "example": "https://{box-upload-server}/api/2.0/files/upload_sessions/F971964745A5CD0C001BBE4E58196BFD"
+                  },
+                  "list_parts": {
+                    "description": "The URL users to list all parts.",
+                    "type": "string",
+                    "example": "https://{box-upload-server}/api/2.0/files/upload_sessions/F971964745A5CD0C001BBE4E58196BFD/parts"
+                  },
+                  "status": {
+                    "description": "The URL used to get the status of the upload.",
+                    "type": "string",
+                    "example": "https://{box-upload-server}/api/2.0/files/upload_sessions/F971964745A5CD0C001BBE4E58196BFD"
+                  },
+                  "log_event": {
+                    "description": "The URL used to get the upload log from.",
+                    "type": "string",
+                    "example": "https://{box-upload-server}/api/2.0/files/upload_sessions/F971964745A5CD0C001BBE4E58196BFD/log"
+                  }
+                }
+              },
+              {
+                "description": "A list of endpoints for this session."
+              }
+            ]
+          }
+        },
+        "title": "Upload session",
+        "x-box-resource-id": "upload_session",
+        "x-box-tag": "chunked_uploads"
+      }
+    }
+  }
+}

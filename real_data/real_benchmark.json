@@ -1,0 +1,4968 @@
+{
+  "provenance_policy": "100% real public open-source schemas extracted from Git commit history and official versioned releases. Zero synthetic records.",
+  "total_records": 44,
+  "repositories": {
+    "cloudevents-spec": 2,
+    "mcp-spec": 21,
+    "box-openapi": 7,
+    "frictionless-specs": 4,
+    "asyncapi-schemas": 10
+  },
+  "compatibility_distribution": {
+    "BREAKING": 14,
+    "FULLY_COMPATIBLE": 25,
+    "CONDITIONAL": 4,
+    "UNKNOWN": 1
+  },
+  "label_quality_distribution": {
+    "confirmed_compatibility_failure": 3,
+    "missing_consumer_evidence": 23,
+    "potential_breaking_change": 10,
+    "unrelated_validation_failure": 1,
+    "confirmed_compatible_verified": 7
+  },
+  "records": [
+    {
+      "id": "real-cloudevents-json-54774e6",
+      "title": "CloudEvents JSON Schema: Reject data + data_base64 together",
+      "repo_key": "cloudevents-spec",
+      "repo_url": "https://github.com/cloudevents/spec",
+      "license": "Apache-2.0",
+      "contract_name": "cloudevents",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "54774e66^",
+      "commit_v2": "54774e66",
+      "commit_message": "fix(json-format): reject data and data_base64 together in JSON schema",
+      "commit_date": "2026-11-04T07:14:37Z",
+      "v1_path": "real_data/snapshots/real_cloudevents_54774e6_v1.json",
+      "v2_path": "real_data/snapshots/real_cloudevents_54774e6_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatibility_failure",
+      "verified_consumer_failure": true,
+      "executable_validation": {
+        "sdk_pytest_passed": true,
+        "sdk_pytest_summary": "59 passed in 0.13s",
+        "dual_payload_rejected_by_sdk": true,
+        "dual_payload_detail": "SDK raised CloudEventValidationError: Failed to create CloudEvent due to the validation errors:: data_base64: Extension attribute 'data_base64' should only contain lowercase letters and numbers"
+      },
+      "notes": "Commit 54774e6 added root 'not: {required: [data, data_base64]}' rule; verified against cloudevents/sdk-python JSONFormat and pytest.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "$root.constraints",
+            "change_kinds": [
+              "ROOT_RULE_CHANGED"
+            ],
+            "details": [
+              "Root composition constraints changed: [] -> ['not']"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 1 changed field(s): BREAKING=1.",
+        "rule_trace": [
+          "$root.constraints: RULE_ROOT_EXCLUSION_ADDED -> BREAKING"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 14,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "cloudevents_json_format",
+          "cloudevents_v1_event"
+        ],
+        "affected_tests": [
+          "test_event",
+          "test_json"
+        ],
+        "limitation": "External downstream CloudEvents emitters/brokers outside cloudevents/sdk-python are not present in this repository."
+      }
+    },
+    {
+      "id": "real-cloudevents-avro-v1",
+      "title": "CloudEvents Avro Format: AvroCloudEvent baseline schema",
+      "repo_key": "cloudevents-spec",
+      "repo_url": "https://github.com/cloudevents/spec",
+      "license": "Apache-2.0",
+      "contract_name": "cloudevents_avro",
+      "format": "avro",
+      "schema_name": "AvroCloudEvent",
+      "commit_v1": "54774e66",
+      "commit_v2": "54774e66",
+      "commit_message": "Baseline Avro schema parsing & lineage check (no Avro Python consumer in sdk-python)",
+      "commit_date": "2026-11-04T07:14:37Z",
+      "v1_path": "real_data/snapshots/real_cloudevents_avro_v1.avsc",
+      "v2_path": "real_data/snapshots/real_cloudevents_avro_v1.avsc",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "cloudevents/sdk-python covers JSON format only; Avro consumer runtime is outside repo."
+      },
+      "notes": "Demonstrates verified Avro (.avsc) ingestion and honest reporting of missing Avro consumer code.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 6,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "cloudevents_json_format",
+          "cloudevents_v1_event"
+        ],
+        "affected_tests": [
+          "test_event",
+          "test_json"
+        ],
+        "limitation": "External downstream CloudEvents emitters/brokers outside cloudevents/sdk-python are not present in this repository."
+      }
+    },
+    {
+      "id": "real-mcp-c9b51b3-createmessagerequestparams",
+      "title": "MCP Spec (#3469): Restore optional _meta on CreateMessageRequestParams",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_CreateMessageRequestParams",
+      "format": "json_schema",
+      "schema_name": "CreateMessageRequestParams",
+      "commit_v1": "c9b51b3a^",
+      "commit_v2": "c9b51b3a",
+      "commit_message": "fix(schema): restore optional _meta on input requests and responses (#3469)",
+      "commit_date": "2026-11-06T16:57:15+01:00",
+      "v1_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v1.json",
+      "v2_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Specification repo contains JSON Schema + TypeScript schema.ts definitions; runtime server/client tests live in separate SDK repos."
+      },
+      "notes": "Real Git commit restoring optional _meta property across embedded request/result schemas.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "_meta",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "_meta: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 11,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-c9b51b3-elicitrequestformparams",
+      "title": "MCP Spec (#3469): Restore optional _meta on ElicitRequestFormParams",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ElicitRequestFormParams",
+      "format": "json_schema",
+      "schema_name": "ElicitRequestFormParams",
+      "commit_v1": "c9b51b3a^",
+      "commit_v2": "c9b51b3a",
+      "commit_message": "fix(schema): restore optional _meta on input requests and responses (#3469)",
+      "commit_date": "2026-11-06T16:57:15+01:00",
+      "v1_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v1.json",
+      "v2_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Specification repo contains JSON Schema + TypeScript schema.ts definitions; runtime server/client tests live in separate SDK repos."
+      },
+      "notes": "Real Git commit restoring optional _meta property across embedded request/result schemas.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "_meta",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "_meta: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 4,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-c9b51b3-elicitresult",
+      "title": "MCP Spec (#3469): Restore optional _meta on ElicitResult",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ElicitResult",
+      "format": "json_schema",
+      "schema_name": "ElicitResult",
+      "commit_v1": "c9b51b3a^",
+      "commit_v2": "c9b51b3a",
+      "commit_message": "fix(schema): restore optional _meta on input requests and responses (#3469)",
+      "commit_date": "2026-11-06T16:57:15+01:00",
+      "v1_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v1.json",
+      "v2_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Specification repo contains JSON Schema + TypeScript schema.ts definitions; runtime server/client tests live in separate SDK repos."
+      },
+      "notes": "Real Git commit restoring optional _meta property across embedded request/result schemas.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "_meta",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "_meta: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 3,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-c9b51b3-listrootsresult",
+      "title": "MCP Spec (#3469): Restore optional _meta on ListRootsResult",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ListRootsResult",
+      "format": "json_schema",
+      "schema_name": "ListRootsResult",
+      "commit_v1": "c9b51b3a^",
+      "commit_v2": "c9b51b3a",
+      "commit_message": "fix(schema): restore optional _meta on input requests and responses (#3469)",
+      "commit_date": "2026-11-06T16:57:15+01:00",
+      "v1_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v1.json",
+      "v2_path": "real_data/snapshots/real_mcp_c9b51b3_elicitation_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Specification repo contains JSON Schema + TypeScript schema.ts definitions; runtime server/client tests live in separate SDK repos."
+      },
+      "notes": "Real Git commit restoring optional _meta property across embedded request/result schemas.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "_meta",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "_meta: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 2,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2024-11-05-to-2025-03-26-calltoolresult",
+      "title": "MCP 2024-11-05 \u2192 2025-03-26: CallToolResult",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_CallToolResult",
+      "format": "json_schema",
+      "schema_name": "CallToolResult",
+      "commit_v1": "2024-11-05",
+      "commit_v2": "2025-03-26",
+      "commit_message": "Official MCP schema release transition 2024-11-05 -> 2025-03-26",
+      "commit_date": "2025-03-26",
+      "v1_path": "real_data/snapshots/real_mcp_2024-11-05_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for CallToolResult.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 3,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:CallToolResult"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2024-11-05-to-2025-03-26-imagecontent",
+      "title": "MCP 2024-11-05 \u2192 2025-03-26: ImageContent",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ImageContent",
+      "format": "json_schema",
+      "schema_name": "ImageContent",
+      "commit_v1": "2024-11-05",
+      "commit_v2": "2025-03-26",
+      "commit_message": "Official MCP schema release transition 2024-11-05 -> 2025-03-26",
+      "commit_date": "2025-03-26",
+      "v1_path": "real_data/snapshots/real_mcp_2024-11-05_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for ImageContent.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 4,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:ImageContent"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2024-11-05-to-2025-03-26-progressnotification",
+      "title": "MCP 2024-11-05 \u2192 2025-03-26: ProgressNotification",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ProgressNotification",
+      "format": "json_schema",
+      "schema_name": "ProgressNotification",
+      "commit_v1": "2024-11-05",
+      "commit_v2": "2025-03-26",
+      "commit_message": "Official MCP schema release transition 2024-11-05 -> 2025-03-26",
+      "commit_date": "2025-03-26",
+      "v1_path": "real_data/snapshots/real_mcp_2024-11-05_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for ProgressNotification.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "params.message",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'params.message' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "params.message: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 3,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:ProgressNotification"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2024-11-05-to-2025-03-26-promptmessage",
+      "title": "MCP 2024-11-05 \u2192 2025-03-26: PromptMessage",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_PromptMessage",
+      "format": "json_schema",
+      "schema_name": "PromptMessage",
+      "commit_v1": "2024-11-05",
+      "commit_v2": "2025-03-26",
+      "commit_message": "Official MCP schema release transition 2024-11-05 -> 2025-03-26",
+      "commit_date": "2025-03-26",
+      "v1_path": "real_data/snapshots/real_mcp_2024-11-05_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for PromptMessage.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 2,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:PromptMessage"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2024-11-05-to-2025-03-26-resource",
+      "title": "MCP 2024-11-05 \u2192 2025-03-26: Resource",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_Resource",
+      "format": "json_schema",
+      "schema_name": "Resource",
+      "commit_v1": "2024-11-05",
+      "commit_v2": "2025-03-26",
+      "commit_message": "Official MCP schema release transition 2024-11-05 -> 2025-03-26",
+      "commit_date": "2025-03-26",
+      "v1_path": "real_data/snapshots/real_mcp_2024-11-05_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for Resource.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 6,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:Resource"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-03-26-to-2025-06-18-calltoolresult",
+      "title": "MCP 2025-03-26 \u2192 2025-06-18: CallToolResult",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_CallToolResult",
+      "format": "json_schema",
+      "schema_name": "CallToolResult",
+      "commit_v1": "2025-03-26",
+      "commit_v2": "2025-06-18",
+      "commit_message": "Official MCP schema release transition 2025-03-26 -> 2025-06-18",
+      "commit_date": "2025-06-18",
+      "v1_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for CallToolResult.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "structuredContent",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'structuredContent' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "structuredContent: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 5,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:CallToolResult"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-03-26-to-2025-06-18-clientcapabilities",
+      "title": "MCP 2025-03-26 \u2192 2025-06-18: ClientCapabilities",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ClientCapabilities",
+      "format": "json_schema",
+      "schema_name": "ClientCapabilities",
+      "commit_v1": "2025-03-26",
+      "commit_v2": "2025-06-18",
+      "commit_message": "Official MCP schema release transition 2025-03-26 -> 2025-06-18",
+      "commit_date": "2025-06-18",
+      "v1_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for ClientCapabilities.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "elicitation",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'elicitation' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "elicitation: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 5,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:ClientCapabilities"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-03-26-to-2025-06-18-tool",
+      "title": "MCP 2025-03-26 \u2192 2025-06-18: Tool",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_Tool",
+      "format": "json_schema",
+      "schema_name": "Tool",
+      "commit_v1": "2025-03-26",
+      "commit_v2": "2025-06-18",
+      "commit_message": "Official MCP schema release transition 2025-03-26 -> 2025-06-18",
+      "commit_date": "2025-06-18",
+      "v1_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for Tool.",
+      "diff_summary": {
+        "changed_field_count": 6,
+        "added": 6,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "_meta",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "outputSchema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'outputSchema' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "outputSchema.properties",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'outputSchema.properties' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "outputSchema.required",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'outputSchema.required' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "outputSchema.type",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'outputSchema.type' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "title",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'title' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 6 changed field(s): BREAKING=1, FULLY_COMPATIBLE=5.",
+        "rule_trace": [
+          "_meta: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "outputSchema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "outputSchema.properties: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "outputSchema.required: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "outputSchema.type: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "title: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 9,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:Tool"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-03-26-to-2025-06-18-initializeresult",
+      "title": "MCP 2025-03-26 \u2192 2025-06-18: InitializeResult",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_InitializeResult",
+      "format": "json_schema",
+      "schema_name": "InitializeResult",
+      "commit_v1": "2025-03-26",
+      "commit_v2": "2025-06-18",
+      "commit_message": "Official MCP schema release transition 2025-03-26 -> 2025-06-18",
+      "commit_date": "2025-06-18",
+      "v1_path": "real_data/snapshots/real_mcp_2025-03-26_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for InitializeResult.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "serverInfo.title",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.title' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "serverInfo.title: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 6,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:InitializeResult"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-06-18-to-2025-11-25-tool",
+      "title": "MCP 2025-06-18 \u2192 2025-11-25: Tool",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_Tool",
+      "format": "json_schema",
+      "schema_name": "Tool",
+      "commit_v1": "2025-06-18",
+      "commit_v2": "2025-11-25",
+      "commit_message": "Official MCP schema release transition 2025-06-18 -> 2025-11-25",
+      "commit_date": "2025-11-25",
+      "v1_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for Tool.",
+      "diff_summary": {
+        "changed_field_count": 9,
+        "added": 9,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "execution",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'execution' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "execution.taskSupport",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'execution.taskSupport' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "icons",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'icons' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "icons[].mimeType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'icons[].mimeType' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "icons[].sizes",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'icons[].sizes' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "icons[].src",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'icons[].src' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "icons[].theme",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'icons[].theme' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "inputSchema.$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'inputSchema.$schema' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "outputSchema.$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'outputSchema.$schema' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 9 changed field(s): BREAKING=1, FULLY_COMPATIBLE=8.",
+        "rule_trace": [
+          "execution: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "execution.taskSupport: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "icons: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "icons[].mimeType: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "icons[].sizes: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "icons[].src: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "icons[].theme: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "inputSchema.$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "outputSchema.$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 12,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:Tool"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-06-18-to-2025-11-25-clientcapabilities",
+      "title": "MCP 2025-06-18 \u2192 2025-11-25: ClientCapabilities",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ClientCapabilities",
+      "format": "json_schema",
+      "schema_name": "ClientCapabilities",
+      "commit_v1": "2025-06-18",
+      "commit_v2": "2025-11-25",
+      "commit_message": "Official MCP schema release transition 2025-06-18 -> 2025-11-25",
+      "commit_date": "2025-11-25",
+      "v1_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for ClientCapabilities.",
+      "diff_summary": {
+        "changed_field_count": 12,
+        "added": 12,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "elicitation.form",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'elicitation.form' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "elicitation.url",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'elicitation.url' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "sampling.context",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'sampling.context' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "sampling.tools",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'sampling.tools' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.cancel",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks.cancel' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.list",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks.list' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks.requests' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.elicitation",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks.requests.elicitation' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.elicitation.create",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks.requests.elicitation.create' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.sampling",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks.requests.sampling' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.sampling.createMessage",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tasks.requests.sampling.createMessage' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 12 changed field(s): FULLY_COMPATIBLE=12.",
+        "rule_trace": [
+          "elicitation.form: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "elicitation.url: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "sampling.context: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "sampling.tools: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks.cancel: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks.list: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks.requests: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks.requests.elicitation: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks.requests.elicitation.create: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks.requests.sampling: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "tasks.requests.sampling.createMessage: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 7,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:ClientCapabilities"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-06-18-to-2025-11-25-calltoolrequest",
+      "title": "MCP 2025-06-18 \u2192 2025-11-25: CallToolRequest",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_CallToolRequest",
+      "format": "json_schema",
+      "schema_name": "CallToolRequest",
+      "commit_v1": "2025-06-18",
+      "commit_v2": "2025-11-25",
+      "commit_message": "Official MCP schema release transition 2025-06-18 -> 2025-11-25",
+      "commit_date": "2025-11-25",
+      "v1_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for CallToolRequest.",
+      "diff_summary": {
+        "changed_field_count": 6,
+        "added": 6,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "id",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'id' added (type=['integer', 'string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "jsonrpc",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'jsonrpc' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "params._meta",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'params._meta' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "params._meta.progressToken",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'params._meta.progressToken' added (type=['integer', 'string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "params.task",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'params.task' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "params.task.ttl",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'params.task.ttl' added (type=['integer'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 6 changed field(s): BREAKING=2, FULLY_COMPATIBLE=4.",
+        "rule_trace": [
+          "id: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "jsonrpc: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "params._meta: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "params._meta.progressToken: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "params.task: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "params.task.ttl: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 5,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:CallToolRequest"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-06-18-to-2025-11-25-initializeresult",
+      "title": "MCP 2025-06-18 \u2192 2025-11-25: InitializeResult",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_InitializeResult",
+      "format": "json_schema",
+      "schema_name": "InitializeResult",
+      "commit_v1": "2025-06-18",
+      "commit_v2": "2025-11-25",
+      "commit_message": "Official MCP schema release transition 2025-06-18 -> 2025-11-25",
+      "commit_date": "2025-11-25",
+      "v1_path": "real_data/snapshots/real_mcp_2025-06-18_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for InitializeResult.",
+      "diff_summary": {
+        "changed_field_count": 13,
+        "added": 13,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "capabilities.tasks",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'capabilities.tasks' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "capabilities.tasks.cancel",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'capabilities.tasks.cancel' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "capabilities.tasks.list",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'capabilities.tasks.list' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "capabilities.tasks.requests",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'capabilities.tasks.requests' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "capabilities.tasks.requests.tools",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'capabilities.tasks.requests.tools' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "capabilities.tasks.requests.tools.call",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'capabilities.tasks.requests.tools.call' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "serverInfo.description",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.description' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "serverInfo.icons",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.icons' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "serverInfo.icons[].mimeType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.icons[].mimeType' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "serverInfo.icons[].sizes",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.icons[].sizes' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "serverInfo.icons[].src",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.icons[].src' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "serverInfo.icons[].theme",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.icons[].theme' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "serverInfo.websiteUrl",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'serverInfo.websiteUrl' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 13 changed field(s): BREAKING=1, FULLY_COMPATIBLE=12.",
+        "rule_trace": [
+          "capabilities.tasks: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "capabilities.tasks.cancel: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "capabilities.tasks.list: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "capabilities.tasks.requests: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "capabilities.tasks.requests.tools: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "capabilities.tasks.requests.tools.call: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "serverInfo.description: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "serverInfo.icons: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "serverInfo.icons[].mimeType: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "serverInfo.icons[].sizes: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "serverInfo.icons[].src: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "serverInfo.icons[].theme: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "serverInfo.websiteUrl: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 7,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:InitializeResult"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-11-25-to-2026-07-28-audiocontent",
+      "title": "MCP 2025-11-25 \u2192 2026-07-28: AudioContent",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_AudioContent",
+      "format": "json_schema",
+      "schema_name": "AudioContent",
+      "commit_v1": "2025-11-25",
+      "commit_v2": "2026-07-28",
+      "commit_message": "Official MCP schema release transition 2025-11-25 -> 2026-07-28",
+      "commit_date": "2026-07-28",
+      "v1_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2026-07-28_schema.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for AudioContent.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 5,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:AudioContent"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-11-25-to-2026-07-28-calltoolresult",
+      "title": "MCP 2025-11-25 \u2192 2026-07-28: CallToolResult",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_CallToolResult",
+      "format": "json_schema",
+      "schema_name": "CallToolResult",
+      "commit_v1": "2025-11-25",
+      "commit_v2": "2026-07-28",
+      "commit_message": "Official MCP schema release transition 2025-11-25 -> 2026-07-28",
+      "commit_date": "2026-07-28",
+      "v1_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2026-07-28_schema.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for CallToolResult.",
+      "diff_summary": {
+        "changed_field_count": 13,
+        "added": 12,
+        "removed": 0,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "structuredContent",
+            "change_kinds": [
+              "TYPE_CHANGED"
+            ],
+            "details": [
+              "Type changed: ['object'] -> ['any']"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.description",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.description' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.icons",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.icons' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.icons[].mimeType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.icons[].mimeType' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.icons[].sizes",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.icons[].sizes' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.icons[].src",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.icons[].src' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.icons[].theme",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.icons[].theme' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.name",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.name' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.title",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.title' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.version",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.version' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/serverInfo.websiteUrl",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/serverInfo.websiteUrl' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resultType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resultType' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 13 changed field(s): BREAKING=5, FULLY_COMPATIBLE=8.",
+        "rule_trace": [
+          "structuredContent: RULE_INCOMPATIBLE_TYPE_CHANGE -> BREAKING",
+          "_meta.io.modelcontextprotocol/serverInfo: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/serverInfo.description: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/serverInfo.icons: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/serverInfo.icons[].mimeType: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/serverInfo.icons[].sizes: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/serverInfo.icons[].src: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "_meta.io.modelcontextprotocol/serverInfo.icons[].theme: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/serverInfo.name: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "_meta.io.modelcontextprotocol/serverInfo.title: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/serverInfo.version: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "_meta.io.modelcontextprotocol/serverInfo.websiteUrl: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resultType: RULE_ADD_REQUIRED_FIELD -> BREAKING"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 6,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:CallToolResult"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-11-25-to-2026-07-28-clientcapabilities",
+      "title": "MCP 2025-11-25 \u2192 2026-07-28: ClientCapabilities",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_ClientCapabilities",
+      "format": "json_schema",
+      "schema_name": "ClientCapabilities",
+      "commit_v1": "2025-11-25",
+      "commit_v2": "2026-07-28",
+      "commit_message": "Official MCP schema release transition 2025-11-25 -> 2026-07-28",
+      "commit_date": "2026-07-28",
+      "v1_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2026-07-28_schema.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for ClientCapabilities.",
+      "diff_summary": {
+        "changed_field_count": 10,
+        "added": 1,
+        "removed": 9,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "roots.listChanged",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'roots.listChanged' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.cancel",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks.cancel' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.list",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks.list' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks.requests' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.elicitation",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks.requests.elicitation' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.elicitation.create",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks.requests.elicitation.create' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.sampling",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks.requests.sampling' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tasks.requests.sampling.createMessage",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tasks.requests.sampling.createMessage' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "extensions",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'extensions' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 10 changed field(s): BREAKING=1, FULLY_COMPATIBLE=1, UNKNOWN=8.",
+        "rule_trace": [
+          "roots.listChanged: RULE_REMOVE_CONSUMED_FIELD -> BREAKING",
+          "tasks: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tasks.cancel: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tasks.list: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tasks.requests: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tasks.requests.elicitation: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tasks.requests.elicitation.create: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tasks.requests.sampling: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tasks.requests.sampling.createMessage: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "extensions: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 7,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:ClientCapabilities"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-mcp-2025-11-25-to-2026-07-28-calltoolrequestparams",
+      "title": "MCP 2025-11-25 \u2192 2026-07-28: CallToolRequestParams",
+      "repo_key": "mcp-spec",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "license": "MIT",
+      "contract_name": "mcp_CallToolRequestParams",
+      "format": "json_schema",
+      "schema_name": "CallToolRequestParams",
+      "commit_v1": "2025-11-25",
+      "commit_v2": "2026-07-28",
+      "commit_message": "Official MCP schema release transition 2025-11-25 -> 2026-07-28",
+      "commit_date": "2026-07-28",
+      "v1_path": "real_data/snapshots/real_mcp_2025-11-25_schema.json",
+      "v2_path": "real_data/snapshots/real_mcp_2026-07-28_schema.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "TypeScript schema.ts interface confirmed in spec repo; runtime SDK failure telemetry unavailable."
+      },
+      "notes": "Official MCP spec release transition for CallToolRequestParams.",
+      "diff_summary": {
+        "changed_field_count": 28,
+        "added": 25,
+        "removed": 2,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "_meta",
+            "change_kinds": [
+              "REQUIRED_CHANGED"
+            ],
+            "details": [
+              "Required changed: False -> True"
+            ]
+          },
+          {
+            "field_path": "task",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'task' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "task.ttl",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'task.ttl' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities' added (type=['object'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.elicitation",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.elicitation' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.elicitation.form",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.elicitation.form' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.elicitation.url",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.elicitation.url' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.experimental",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.experimental' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.extensions",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.extensions' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.roots",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.roots' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.sampling",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.sampling' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.sampling.context",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.sampling.context' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientCapabilities.sampling.tools",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientCapabilities.sampling.tools' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.description",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.description' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.icons",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.icons' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.icons[].mimeType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.icons[].mimeType' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.icons[].sizes",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.icons[].sizes' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.icons[].src",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.icons[].src' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.icons[].theme",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.icons[].theme' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.name",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.name' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.title",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.title' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.version",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.version' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/clientInfo.websiteUrl",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/clientInfo.websiteUrl' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/logLevel",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/logLevel' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "_meta.io.modelcontextprotocol/protocolVersion",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '_meta.io.modelcontextprotocol/protocolVersion' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "inputResponses",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'inputResponses' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "requestState",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'requestState' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 28 changed field(s): BREAKING=6, FULLY_COMPATIBLE=20, UNKNOWN=2.",
+        "rule_trace": [
+          "_meta: RULE_OPTIONAL_TO_REQUIRED -> BREAKING",
+          "task: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "task.ttl: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "_meta.io.modelcontextprotocol/clientCapabilities: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "_meta.io.modelcontextprotocol/clientCapabilities.elicitation: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.elicitation.form: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.elicitation.url: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.experimental: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.extensions: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.roots: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.sampling: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.sampling.context: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientCapabilities.sampling.tools: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo.description: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo.icons: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo.icons[].mimeType: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo.icons[].sizes: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo.icons[].src: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "_meta.io.modelcontextprotocol/clientInfo.icons[].theme: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo.name: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "_meta.io.modelcontextprotocol/clientInfo.title: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/clientInfo.version: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "_meta.io.modelcontextprotocol/clientInfo.websiteUrl: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/logLevel: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "_meta.io.modelcontextprotocol/protocolVersion: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "inputResponses: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "requestState: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 6,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [
+          "ts:CallToolRequestParams"
+        ],
+        "affected_tests": [],
+        "limitation": "mcp-spec contains specification JSON Schema and TypeScript type definitions; runtime MCP servers/clients live in external SDK repositories (UNKNOWN downstream runtime usage)."
+      }
+    },
+    {
+      "id": "real-box-3c596af-signrequestcreatesigner",
+      "title": "Box OpenAPI (3c596af): SignRequestCreateSigner",
+      "repo_key": "box-openapi",
+      "repo_url": "https://github.com/box/box-openapi",
+      "license": "Apache-2.0",
+      "contract_name": "box_SignRequestCreateSigner",
+      "format": "openapi",
+      "schema_name": "SignRequestCreateSigner",
+      "commit_v1": "3c596af8^",
+      "commit_v2": "3c596af8",
+      "commit_message": "feat: Add verification method field to BoxSign Signer schema (#626)",
+      "commit_date": "2026-11-09T17:13:31+01:00",
+      "v1_path": "real_data/snapshots/real-box-3c596af-signrequestcreatesigner_v1.json",
+      "v2_path": "real_data/snapshots/real-box-3c596af-signrequestcreatesigner_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "box/box-openapi is a specification-only repository; no consumer client tests exist here."
+      },
+      "notes": "Real Box OpenAPI 3.0 commit diff for SignRequestCreateSigner; consumer lineage honestly marked UNKNOWN.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "verification_method",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'verification_method' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "verification_method: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 14,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'box-openapi' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-box-3c596af-templatesigner",
+      "title": "Box OpenAPI (3c596af): TemplateSigner",
+      "repo_key": "box-openapi",
+      "repo_url": "https://github.com/box/box-openapi",
+      "license": "Apache-2.0",
+      "contract_name": "box_TemplateSigner",
+      "format": "openapi",
+      "schema_name": "TemplateSigner",
+      "commit_v1": "3c596af8^",
+      "commit_v2": "3c596af8",
+      "commit_message": "feat: Add verification method field to BoxSign Signer schema (#626)",
+      "commit_date": "2026-11-09T17:13:31+01:00",
+      "v1_path": "real_data/snapshots/real-box-3c596af-templatesigner_v1.json",
+      "v2_path": "real_data/snapshots/real-box-3c596af-templatesigner_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "box/box-openapi is a specification-only repository; no consumer client tests exist here."
+      },
+      "notes": "Real Box OpenAPI 3.0 commit diff for TemplateSigner; consumer lineage honestly marked UNKNOWN.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "verification_method",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'verification_method' added (type=['object'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 1 changed field(s): FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "verification_method: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 12,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'box-openapi' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-box-ab1f6b9-legalholdpolicy",
+      "title": "Box OpenAPI (ab1f6b9): LegalHoldPolicy",
+      "repo_key": "box-openapi",
+      "repo_url": "https://github.com/box/box-openapi",
+      "license": "Apache-2.0",
+      "contract_name": "box_LegalHoldPolicy",
+      "format": "openapi",
+      "schema_name": "LegalHoldPolicy",
+      "commit_v1": "ab1f6b9e^",
+      "commit_v2": "ab1f6b9e",
+      "commit_message": "feat: Add metadata assignment target to the legal holds API (#625)",
+      "commit_date": "2026-11-04T17:30:11+01:00",
+      "v1_path": "real_data/snapshots/real-box-ab1f6b9-legalholdpolicy_v1.json",
+      "v2_path": "real_data/snapshots/real-box-ab1f6b9-legalholdpolicy_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "box/box-openapi is a specification-only repository; no consumer client tests exist here."
+      },
+      "notes": "Real Box OpenAPI 3.0 commit diff for LegalHoldPolicy; consumer lineage honestly marked UNKNOWN.",
+      "diff_summary": {
+        "changed_field_count": 2,
+        "added": 1,
+        "removed": 0,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "assignment_counts.metadata_template",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'assignment_counts.metadata_template' added (type=['integer'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "$root.constraints",
+            "change_kinds": [
+              "ROOT_RULE_CHANGED"
+            ],
+            "details": [
+              "Root composition constraints changed: ['allOf'] -> ['allOf']"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "CONDITIONAL",
+        "backward_compatible": null,
+        "forward_compatible": null,
+        "summary": "Overall deterministic verdict: CONDITIONAL. Evaluated 2 changed field(s): CONDITIONAL=1, FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "assignment_counts.metadata_template: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "$root.constraints: RULE_ROOT_COMPOSITION_MODIFIED -> CONDITIONAL"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 13,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'box-openapi' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-box-ab1f6b9-legalholdpolicyassignment",
+      "title": "Box OpenAPI (ab1f6b9): LegalHoldPolicyAssignment",
+      "repo_key": "box-openapi",
+      "repo_url": "https://github.com/box/box-openapi",
+      "license": "Apache-2.0",
+      "contract_name": "box_LegalHoldPolicyAssignment",
+      "format": "openapi",
+      "schema_name": "LegalHoldPolicyAssignment",
+      "commit_v1": "ab1f6b9e^",
+      "commit_v2": "ab1f6b9e",
+      "commit_message": "feat: Add metadata assignment target to the legal holds API (#625)",
+      "commit_date": "2026-11-04T17:30:11+01:00",
+      "v1_path": "real_data/snapshots/real-box-ab1f6b9-legalholdpolicyassignment_v1.json",
+      "v2_path": "real_data/snapshots/real-box-ab1f6b9-legalholdpolicyassignment_v2.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "box/box-openapi is a specification-only repository; no consumer client tests exist here."
+      },
+      "notes": "Real Box OpenAPI 3.0 commit diff for LegalHoldPolicyAssignment; consumer lineage honestly marked UNKNOWN.",
+      "diff_summary": {
+        "changed_field_count": 4,
+        "added": 3,
+        "removed": 0,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "filter_fields",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'filter_fields' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "filter_fields[].field",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'filter_fields[].field' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "filter_fields[].value",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'filter_fields[].value' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "$root.constraints",
+            "change_kinds": [
+              "ROOT_RULE_CHANGED"
+            ],
+            "details": [
+              "Root composition constraints changed: ['allOf'] -> ['allOf']"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 4 changed field(s): BREAKING=2, CONDITIONAL=1, FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "filter_fields: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "filter_fields[].field: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "filter_fields[].value: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "$root.constraints: RULE_ROOT_COMPOSITION_MODIFIED -> CONDITIONAL"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 8,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'box-openapi' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-box-1184dcc-invite",
+      "title": "Box OpenAPI (1184dcc): Invite",
+      "repo_key": "box-openapi",
+      "repo_url": "https://github.com/box/box-openapi",
+      "license": "Apache-2.0",
+      "contract_name": "box_Invite",
+      "format": "openapi",
+      "schema_name": "Invite",
+      "commit_v1": "1184dcc5^",
+      "commit_v2": "1184dcc5",
+      "commit_message": "feat: support auto roll-in for invite creation (#627)",
+      "commit_date": "2026-11-12T16:41:05+01:00",
+      "v1_path": "real_data/snapshots/real-box-1184dcc-invite_v1.json",
+      "v2_path": "real_data/snapshots/real-box-1184dcc-invite_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "box/box-openapi is a specification-only repository; no consumer client tests exist here."
+      },
+      "notes": "Real Box OpenAPI 3.0 commit diff for Invite; consumer lineage honestly marked UNKNOWN.",
+      "diff_summary": {
+        "changed_field_count": 2,
+        "added": 2,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "auto_roll_in_at",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'auto_roll_in_at' added (type=['string'], required=False, nullable=True, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "is_auto_roll_in",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'is_auto_roll_in' added (type=['boolean'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 2 changed field(s): FULLY_COMPATIBLE=2.",
+        "rule_trace": [
+          "auto_roll_in_at: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "is_auto_roll_in: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 10,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'box-openapi' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-box-933ec4c-uploadsession",
+      "title": "Box OpenAPI (933ec4c): UploadSession",
+      "repo_key": "box-openapi",
+      "repo_url": "https://github.com/box/box-openapi",
+      "license": "Apache-2.0",
+      "contract_name": "box_UploadSession",
+      "format": "openapi",
+      "schema_name": "UploadSession",
+      "commit_v1": "933ec4c5^",
+      "commit_v2": "933ec4c5",
+      "commit_message": "feat: support chunk upload avoidance API (#616)",
+      "commit_date": "2026-09-03T16:30:51+02:00",
+      "v1_path": "real_data/snapshots/real-box-933ec4c-uploadsession_v1.json",
+      "v2_path": "real_data/snapshots/real-box-933ec4c-uploadsession_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "box/box-openapi is a specification-only repository; no consumer client tests exist here."
+      },
+      "notes": "Real Box OpenAPI 3.0 commit diff for UploadSession; consumer lineage honestly marked UNKNOWN.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 7,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'box-openapi' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-box-ab2802e-user-full",
+      "title": "Box OpenAPI (ab2802e): User--Full",
+      "repo_key": "box-openapi",
+      "repo_url": "https://github.com/box/box-openapi",
+      "license": "Apache-2.0",
+      "contract_name": "box_User--Full",
+      "format": "openapi",
+      "schema_name": "User--Full",
+      "commit_v1": "ab2802e5^",
+      "commit_v2": "ab2802e5",
+      "commit_message": "feat: add is_collaborated_content_available_when_owner_inactive property (#613)",
+      "commit_date": "2026-07-31T11:17:01+02:00",
+      "v1_path": "real_data/snapshots/real-box-ab2802e-user-full_v1.json",
+      "v2_path": "real_data/snapshots/real-box-ab2802e-user-full_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "box/box-openapi is a specification-only repository; no consumer client tests exist here."
+      },
+      "notes": "Real Box OpenAPI 3.0 commit diff for User--Full; consumer lineage honestly marked UNKNOWN.",
+      "diff_summary": {
+        "changed_field_count": 2,
+        "added": 1,
+        "removed": 0,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "is_collaborated_content_available_when_owner_inactive",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'is_collaborated_content_available_when_owner_inactive' added (type=['boolean'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "$root.constraints",
+            "change_kinds": [
+              "ROOT_RULE_CHANGED"
+            ],
+            "details": [
+              "Root composition constraints changed: ['allOf'] -> ['allOf']"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "CONDITIONAL",
+        "backward_compatible": null,
+        "forward_compatible": null,
+        "summary": "Overall deterministic verdict: CONDITIONAL. Evaluated 2 changed field(s): CONDITIONAL=1, FULLY_COMPATIBLE=1.",
+        "rule_trace": [
+          "is_collaborated_content_available_when_owner_inactive: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "$root.constraints: RULE_ROOT_COMPOSITION_MODIFIED -> CONDITIONAL"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 13,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'box-openapi' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-frictionless-1to2-datapackage",
+      "title": "Frictionless Specs 1.0 \u2192 2.0: datapackage.json",
+      "repo_key": "frictionless-specs",
+      "repo_url": "https://github.com/frictionlessdata/specs",
+      "license": "MIT / CC-BY-4.0",
+      "contract_name": "frictionless_datapackage",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "1.0",
+      "commit_v2": "2.0",
+      "commit_message": "Frictionless Data Package / Table Schema v1.0 to v2.0 profile upgrade",
+      "commit_date": "2.0",
+      "v1_path": "real_data/snapshots/real_frictionless_datapackage_v1.json",
+      "v2_path": "real_data/snapshots/real_frictionless_datapackage_v2.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Schema specification repository without downstream consumer code."
+      },
+      "notes": "Official Frictionless v1.0 -> v2.0 JSON Schema comparison for datapackage.json.",
+      "diff_summary": {
+        "changed_field_count": 40,
+        "added": 22,
+        "removed": 5,
+        "modified": 13,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "contributors[].path",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^(?=^[^./~])(^((?!\\\\.{2}).)*$).*$'} -> {'pattern': '^((?=[^./~])(?!file:)((?!\\\\/\\\\.\\\\.\\\\/)(?!\\\\\\\\)(?!:\\\\/\\\\/).)*|(http|ftp)s?:\\\\/\\\\/.*)$'}"
+            ]
+          },
+          {
+            "field_path": "contributors[].title",
+            "change_kinds": [
+              "REQUIRED_CHANGED"
+            ],
+            "details": [
+              "Required changed: True -> False"
+            ]
+          },
+          {
+            "field_path": "licenses[].path",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^(?=^[^./~])(^((?!\\\\.{2}).)*$).*$'} -> {'pattern': '^((?=[^./~])(?!file:)((?!\\\\/\\\\.\\\\.\\\\/)(?!\\\\\\\\)(?!:\\\\/\\\\/).)*|(http|ftp)s?:\\\\/\\\\/.*)$'}"
+            ]
+          },
+          {
+            "field_path": "name",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^([-a-z0-9._/])+$'} -> {}"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect",
+            "change_kinds": [
+              "TYPE_CHANGED"
+            ],
+            "details": [
+              "Type changed: ['object', 'string'] -> ['object']"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.delimiter",
+            "change_kinds": [
+              "REQUIRED_CHANGED"
+            ],
+            "details": [
+              "Required changed: True -> False"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.doubleQuote",
+            "change_kinds": [
+              "REQUIRED_CHANGED"
+            ],
+            "details": [
+              "Required changed: True -> False"
+            ]
+          },
+          {
+            "field_path": "resources[].licenses[].path",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^(?=^[^./~])(^((?!\\\\.{2}).)*$).*$'} -> {'pattern': '^((?=[^./~])(?!file:)((?!\\\\/\\\\.\\\\.\\\\/)(?!\\\\\\\\)(?!:\\\\/\\\\/).)*|(http|ftp)s?:\\\\/\\\\/.*)$'}"
+            ]
+          },
+          {
+            "field_path": "resources[].name",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^([-a-z0-9._/])+$'} -> {}"
+            ]
+          },
+          {
+            "field_path": "resources[].sources[].path",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^(?=^[^./~])(^((?!\\\\.{2}).)*$).*$'} -> {'pattern': '^((?=[^./~])(?!file:)((?!\\\\/\\\\.\\\\.\\\\/)(?!\\\\\\\\)(?!:\\\\/\\\\/).)*|(http|ftp)s?:\\\\/\\\\/.*)$'}"
+            ]
+          },
+          {
+            "field_path": "resources[].sources[].title",
+            "change_kinds": [
+              "REQUIRED_CHANGED"
+            ],
+            "details": [
+              "Required changed: True -> False"
+            ]
+          },
+          {
+            "field_path": "sources[].path",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^(?=^[^./~])(^((?!\\\\.{2}).)*$).*$'} -> {'pattern': '^((?=[^./~])(?!file:)((?!\\\\/\\\\.\\\\.\\\\/)(?!\\\\\\\\)(?!:\\\\/\\\\/).)*|(http|ftp)s?:\\\\/\\\\/.*)$'}"
+            ]
+          },
+          {
+            "field_path": "sources[].title",
+            "change_kinds": [
+              "REQUIRED_CHANGED"
+            ],
+            "details": [
+              "Required changed: True -> False"
+            ]
+          },
+          {
+            "field_path": "contributors[].role",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'contributors[].role' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "profile",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'profile' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.caseSensitiveHeader",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.caseSensitiveHeader' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.csvddfVersion",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.csvddfVersion' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].profile",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'resources[].profile' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "contributors[].familyName",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'contributors[].familyName' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "contributors[].givenName",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'contributors[].givenName' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "contributors[].roles",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'contributors[].roles' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.commentRows",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.commentRows' added (type=['array'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.headerJoin",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.headerJoin' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.headerRows",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.headerRows' added (type=['array'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.itemKeys",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.itemKeys' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.itemType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.itemType' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.property",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.property' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.sheetName",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.sheetName' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.sheetNumber",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.sheetNumber' added (type=['integer'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].dialect.table",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].dialect.table' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].schema.$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].schema.$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "resources[].schema.fieldsMatch",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].schema.fieldsMatch' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].schema.uniqueKeys",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].schema.uniqueKeys' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].sources[].version",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].sources[].version' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "resources[].type",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'resources[].type' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "sources[].version",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'sources[].version' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "version",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'version' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 40 changed field(s): BACKWARD_COMPATIBLE=5, BREAKING=8, FULLY_COMPATIBLE=22, UNKNOWN=5.",
+        "rule_trace": [
+          "contributors[].path: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "contributors[].title: RULE_REQUIRED_TO_OPTIONAL -> BACKWARD_COMPATIBLE",
+          "licenses[].path: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "name: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "resources[].dialect: RULE_INCOMPATIBLE_TYPE_CHANGE -> BREAKING",
+          "resources[].dialect.delimiter: RULE_REQUIRED_TO_OPTIONAL -> BACKWARD_COMPATIBLE",
+          "resources[].dialect.doubleQuote: RULE_REQUIRED_TO_OPTIONAL -> BACKWARD_COMPATIBLE",
+          "resources[].licenses[].path: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "resources[].name: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "resources[].sources[].path: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "resources[].sources[].title: RULE_REQUIRED_TO_OPTIONAL -> BACKWARD_COMPATIBLE",
+          "sources[].path: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "sources[].title: RULE_REQUIRED_TO_OPTIONAL -> BACKWARD_COMPATIBLE",
+          "contributors[].role: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "profile: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "resources[].dialect.caseSensitiveHeader: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "resources[].dialect.csvddfVersion: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "resources[].profile: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "contributors[].familyName: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "contributors[].givenName: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "contributors[].roles: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.commentRows: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.headerJoin: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.headerRows: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.itemKeys: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.itemType: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.property: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.sheetName: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.sheetNumber: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].dialect.table: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].schema.$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].schema.fieldsMatch: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].schema.uniqueKeys: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].sources[].version: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "resources[].type: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "sources[].version: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "version: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 15,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'frictionless-specs' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-frictionless-1to2-dataresource",
+      "title": "Frictionless Specs 1.0 \u2192 2.0: dataresource.json",
+      "repo_key": "frictionless-specs",
+      "repo_url": "https://github.com/frictionlessdata/specs",
+      "license": "MIT / CC-BY-4.0",
+      "contract_name": "frictionless_dataresource",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "1.0",
+      "commit_v2": "2.0",
+      "commit_message": "Frictionless Data Package / Table Schema v1.0 to v2.0 profile upgrade",
+      "commit_date": "2.0",
+      "v1_path": "real_data/snapshots/real_frictionless_dataresource_v1.json",
+      "v2_path": "real_data/snapshots/real_frictionless_dataresource_v2.json",
+      "rename_map": {},
+      "label_quality": "potential_breaking_change",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Schema specification repository without downstream consumer code."
+      },
+      "notes": "Official Frictionless v1.0 -> v2.0 JSON Schema comparison for dataresource.json.",
+      "diff_summary": {
+        "changed_field_count": 24,
+        "added": 16,
+        "removed": 3,
+        "modified": 5,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "dialect",
+            "change_kinds": [
+              "TYPE_CHANGED"
+            ],
+            "details": [
+              "Type changed: ['object', 'string'] -> ['object']"
+            ]
+          },
+          {
+            "field_path": "licenses[].path",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^(?=^[^./~])(^((?!\\\\.{2}).)*$).*$'} -> {'pattern': '^((?=[^./~])(?!file:)((?!\\\\/\\\\.\\\\.\\\\/)(?!\\\\\\\\)(?!:\\\\/\\\\/).)*|(http|ftp)s?:\\\\/\\\\/.*)$'}"
+            ]
+          },
+          {
+            "field_path": "name",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^([-a-z0-9._/])+$'} -> {}"
+            ]
+          },
+          {
+            "field_path": "sources[].path",
+            "change_kinds": [
+              "CONSTRAINT_CHANGED"
+            ],
+            "details": [
+              "Constraints changed: {'pattern': '^(?=^[^./~])(^((?!\\\\.{2}).)*$).*$'} -> {'pattern': '^((?=[^./~])(?!file:)((?!\\\\/\\\\.\\\\.\\\\/)(?!\\\\\\\\)(?!:\\\\/\\\\/).)*|(http|ftp)s?:\\\\/\\\\/.*)$'}"
+            ]
+          },
+          {
+            "field_path": "sources[].title",
+            "change_kinds": [
+              "REQUIRED_CHANGED"
+            ],
+            "details": [
+              "Required changed: True -> False"
+            ]
+          },
+          {
+            "field_path": "dialect.caseSensitiveHeader",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'dialect.caseSensitiveHeader' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "dialect.csvddfVersion",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'dialect.csvddfVersion' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "profile",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'profile' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "dialect.$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "dialect.commentRows",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.commentRows' added (type=['array'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "dialect.headerJoin",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.headerJoin' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "dialect.headerRows",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.headerRows' added (type=['array'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "dialect.itemKeys",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.itemKeys' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "dialect.itemType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.itemType' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "dialect.property",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.property' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "dialect.sheetName",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.sheetName' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "dialect.sheetNumber",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.sheetNumber' added (type=['integer'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "dialect.table",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'dialect.table' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "schema.$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'schema.$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "schema.fieldsMatch",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'schema.fieldsMatch' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "schema.uniqueKeys",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'schema.uniqueKeys' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "sources[].version",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'sources[].version' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "type",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'type' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 24 changed field(s): BACKWARD_COMPATIBLE=1, BREAKING=4, FULLY_COMPATIBLE=16, UNKNOWN=3.",
+        "rule_trace": [
+          "dialect: RULE_INCOMPATIBLE_TYPE_CHANGE -> BREAKING",
+          "licenses[].path: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "name: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "sources[].path: RULE_CONSTRAINT_TIGHTENED -> BREAKING",
+          "sources[].title: RULE_REQUIRED_TO_OPTIONAL -> BACKWARD_COMPATIBLE",
+          "dialect.caseSensitiveHeader: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "dialect.csvddfVersion: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "profile: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.commentRows: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.headerJoin: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.headerRows: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.itemKeys: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.itemType: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.property: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.sheetName: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.sheetNumber: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "dialect.table: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "schema.$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "schema.fieldsMatch: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "schema.uniqueKeys: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "sources[].version: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "type: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 18,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'frictionless-specs' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-frictionless-1to2-tabledialect",
+      "title": "Frictionless Specs 1.0 \u2192 2.0: tabledialect.json",
+      "repo_key": "frictionless-specs",
+      "repo_url": "https://github.com/frictionlessdata/specs",
+      "license": "MIT / CC-BY-4.0",
+      "contract_name": "frictionless_tabledialect",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "1.0",
+      "commit_v2": "2.0",
+      "commit_message": "Frictionless Data Package / Table Schema v1.0 to v2.0 profile upgrade",
+      "commit_date": "2.0",
+      "v1_path": "real_data/snapshots/real_frictionless_tabledialect_v1.json",
+      "v2_path": "real_data/snapshots/real_frictionless_tabledialect_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Schema specification repository without downstream consumer code."
+      },
+      "notes": "Official Frictionless v1.0 -> v2.0 JSON Schema comparison for tabledialect.json.",
+      "diff_summary": {
+        "changed_field_count": 12,
+        "added": 10,
+        "removed": 2,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "caseSensitiveHeader",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'caseSensitiveHeader' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "csvddfVersion",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'csvddfVersion' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "commentRows",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'commentRows' added (type=['array'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "headerJoin",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'headerJoin' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "headerRows",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'headerRows' added (type=['array'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "itemKeys",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'itemKeys' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "itemType",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'itemType' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "property",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'property' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "sheetName",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'sheetName' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "sheetNumber",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'sheetNumber' added (type=['integer'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "table",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'table' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "UNKNOWN",
+        "backward_compatible": null,
+        "forward_compatible": null,
+        "summary": "Overall deterministic verdict: UNKNOWN. Evaluated 12 changed field(s): FULLY_COMPATIBLE=10, UNKNOWN=2.",
+        "rule_trace": [
+          "caseSensitiveHeader: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "csvddfVersion: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "commentRows: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "headerJoin: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "headerRows: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "itemKeys: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "itemType: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "property: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "sheetName: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "sheetNumber: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "table: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 21,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'frictionless-specs' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-frictionless-1to2-tableschema",
+      "title": "Frictionless Specs 1.0 \u2192 2.0: tableschema.json",
+      "repo_key": "frictionless-specs",
+      "repo_url": "https://github.com/frictionlessdata/specs",
+      "license": "MIT / CC-BY-4.0",
+      "contract_name": "frictionless_tableschema",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "1.0",
+      "commit_v2": "2.0",
+      "commit_message": "Frictionless Data Package / Table Schema v1.0 to v2.0 profile upgrade",
+      "commit_date": "2.0",
+      "v1_path": "real_data/snapshots/real_frictionless_tableschema_v1.json",
+      "v2_path": "real_data/snapshots/real_frictionless_tableschema_v2.json",
+      "rename_map": {},
+      "label_quality": "missing_consumer_evidence",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "note": "Schema specification repository without downstream consumer code."
+      },
+      "notes": "Official Frictionless v1.0 -> v2.0 JSON Schema comparison for tableschema.json.",
+      "diff_summary": {
+        "changed_field_count": 3,
+        "added": 3,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "$schema",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field '$schema' added (type=['string'], required=False, nullable=False, has_default=True)"
+            ]
+          },
+          {
+            "field_path": "fieldsMatch",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'fieldsMatch' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "uniqueKeys",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'uniqueKeys' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "Overall deterministic verdict: FULLY_COMPATIBLE. Evaluated 3 changed field(s): FULLY_COMPATIBLE=3.",
+        "rule_trace": [
+          "$schema: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "fieldsMatch: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE",
+          "uniqueKeys: RULE_ADD_OPTIONAL_OPEN_SCHEMA -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 7,
+        "inferred_edges": 0,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [],
+        "limitation": "Public repository 'frictionless-specs' contains schema specifications without application consumer source code; downstream consumer dependencies are UNKNOWN."
+      }
+    },
+    {
+      "id": "real-asyncapi-2.6.0-to-3.0.0-info",
+      "title": "AsyncAPI 2.6.0 \u2192 3.0.0: info.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_info",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "2.6.0",
+      "commit_v2": "3.0.0",
+      "commit_message": "AsyncAPI schema definition upgrade 2.6.0 -> 3.0.0",
+      "commit_date": "3.0.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_info_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_info_v2.json",
+      "rename_map": {},
+      "label_quality": "unrelated_validation_failure",
+      "verified_consumer_failure": null,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/2.6.0/info.json",
+        "v1_errors": [
+          "Missing required field 'version'"
+        ],
+        "v2_errors": [
+          "Missing required field 'version'"
+        ]
+      },
+      "notes": "AsyncAPI 2.6.0 -> 3.0.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 6,
+        "added": 4,
+        "removed": 0,
+        "modified": 2,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "externalDocs",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'externalDocs' added (type=['any'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "tags",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'tags' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "x-linkedin",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'x-linkedin' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "x-x",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'x-x' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "$root.additionalProperties",
+            "change_kinds": [
+              "ADDITIONAL_PROPERTIES_CHANGED"
+            ],
+            "details": [
+              "additionalProperties changed: False -> True"
+            ]
+          },
+          {
+            "field_path": "$root.constraints",
+            "change_kinds": [
+              "ROOT_RULE_CHANGED"
+            ],
+            "details": [
+              "Root composition constraints changed: [] -> ['allOf']"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "CONDITIONAL",
+        "backward_compatible": null,
+        "forward_compatible": null,
+        "summary": "Overall deterministic verdict: CONDITIONAL. Evaluated 6 changed field(s): BACKWARD_COMPATIBLE=5, CONDITIONAL=1.",
+        "rule_trace": [
+          "externalDocs: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "tags: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "x-linkedin: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "x-x: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "$root.additionalProperties: RULE_ADDL_PROPS_WIDENED -> BACKWARD_COMPATIBLE",
+          "$root.constraints: RULE_ROOT_COMPOSITION_MODIFIED -> CONDITIONAL"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 10,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-2.6.0-to-3.0.0-contact",
+      "title": "AsyncAPI 2.6.0 \u2192 3.0.0: contact.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_contact",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "2.6.0",
+      "commit_v2": "3.0.0",
+      "commit_message": "AsyncAPI schema definition upgrade 2.6.0 -> 3.0.0",
+      "commit_date": "3.0.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_contact_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_contact_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatible_verified",
+      "verified_consumer_failure": false,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/2.6.0/contact.json",
+        "v1_errors": [],
+        "v2_errors": []
+      },
+      "notes": "AsyncAPI 2.6.0 -> 3.0.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 3,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-2.6.0-to-3.0.0-license",
+      "title": "AsyncAPI 2.6.0 \u2192 3.0.0: license.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_license",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "2.6.0",
+      "commit_v2": "3.0.0",
+      "commit_message": "AsyncAPI schema definition upgrade 2.6.0 -> 3.0.0",
+      "commit_date": "3.0.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_license_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_license_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatible_verified",
+      "verified_consumer_failure": false,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/2.6.0/license.json",
+        "v1_errors": [],
+        "v2_errors": []
+      },
+      "notes": "AsyncAPI 2.6.0 -> 3.0.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 2,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-2.6.0-to-3.0.0-server",
+      "title": "AsyncAPI 2.6.0 \u2192 3.0.0: server.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_server",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "2.6.0",
+      "commit_v2": "3.0.0",
+      "commit_message": "AsyncAPI schema definition upgrade 2.6.0 -> 3.0.0",
+      "commit_date": "3.0.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_server_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_server_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatibility_failure",
+      "verified_consumer_failure": true,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/2.6.0/server.json",
+        "v1_errors": [],
+        "v2_errors": [
+          "Missing required field 'host'",
+          "Disallowed additionalProperties present: ['url']"
+        ]
+      },
+      "notes": "AsyncAPI 2.6.0 -> 3.0.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 30,
+        "added": 5,
+        "removed": 24,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "bindings",
+            "change_kinds": [
+              "TYPE_CHANGED"
+            ],
+            "details": [
+              "Type changed: ['object'] -> ['any']"
+            ]
+          },
+          {
+            "field_path": "bindings.amqp",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.amqp' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.amqp1",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.amqp1' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.anypointmq",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.anypointmq' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.googlepubsub",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.googlepubsub' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.http",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.http' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.ibmmq",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.ibmmq' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.jms",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.jms' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.kafka",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.kafka' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.mqtt",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.mqtt' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.mqtt5",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.mqtt5' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.nats",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.nats' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.pulsar",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.pulsar' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.redis",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.redis' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.sns",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.sns' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.solace",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.solace' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.sqs",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.sqs' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.stomp",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.stomp' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.ws",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.ws' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].description",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].description' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].externalDocs",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].externalDocs' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].externalDocs.description",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].externalDocs.description' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].externalDocs.url",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].externalDocs.url' removed (was required=True, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].name",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].name' removed (was required=True, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "url",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'url' removed (was required=True, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "externalDocs",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'externalDocs' added (type=['any'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "host",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'host' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "pathname",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'pathname' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "summary",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'summary' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "title",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'title' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 30 changed field(s): BACKWARD_COMPATIBLE=4, BREAKING=2, UNKNOWN=24.",
+        "rule_trace": [
+          "bindings: RULE_INCOMPATIBLE_TYPE_CHANGE -> BREAKING",
+          "bindings.amqp: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.amqp1: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.anypointmq: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.googlepubsub: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.http: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.ibmmq: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.jms: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.kafka: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.mqtt: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.mqtt5: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.nats: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.pulsar: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.redis: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.sns: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.solace: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.sqs: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.stomp: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.ws: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].description: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].externalDocs: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].externalDocs.description: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].externalDocs.url: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].name: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "url: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "externalDocs: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "host: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "pathname: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "summary: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "title: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 13,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-2.6.0-to-3.0.0-operation",
+      "title": "AsyncAPI 2.6.0 \u2192 3.0.0: operation.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_operation",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "2.6.0",
+      "commit_v2": "3.0.0",
+      "commit_message": "AsyncAPI schema definition upgrade 2.6.0 -> 3.0.0",
+      "commit_date": "3.0.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_operation_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_operation_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatibility_failure",
+      "verified_consumer_failure": true,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/2.6.0/operation.json",
+        "v1_errors": [],
+        "v2_errors": [
+          "Missing required field 'action'",
+          "Missing required field 'channel'",
+          "Disallowed additionalProperties present: ['message', 'operationId']"
+        ]
+      },
+      "notes": "AsyncAPI 2.6.0 -> 3.0.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 36,
+        "added": 7,
+        "removed": 27,
+        "modified": 2,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "bindings",
+            "change_kinds": [
+              "TYPE_CHANGED"
+            ],
+            "details": [
+              "Type changed: ['object'] -> ['any']"
+            ]
+          },
+          {
+            "field_path": "externalDocs",
+            "change_kinds": [
+              "TYPE_CHANGED"
+            ],
+            "details": [
+              "Type changed: ['object'] -> ['any']"
+            ]
+          },
+          {
+            "field_path": "bindings.amqp",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.amqp' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.amqp1",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.amqp1' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.anypointmq",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.anypointmq' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.googlepubsub",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.googlepubsub' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.http",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.http' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.ibmmq",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.ibmmq' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.jms",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.jms' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.kafka",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.kafka' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.mqtt",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.mqtt' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.mqtt5",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.mqtt5' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.nats",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.nats' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.pulsar",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.pulsar' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.redis",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.redis' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.sns",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.sns' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.solace",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.solace' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.sqs",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.sqs' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.stomp",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.stomp' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "bindings.ws",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'bindings.ws' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "externalDocs.description",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'externalDocs.description' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "externalDocs.url",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'externalDocs.url' removed (was required=True, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "message",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'message' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "operationId",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'operationId' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].description",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].description' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].externalDocs",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].externalDocs' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].externalDocs.description",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].externalDocs.description' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].externalDocs.url",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].externalDocs.url' removed (was required=True, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "tags[].name",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'tags[].name' removed (was required=True, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "action",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'action' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "channel",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'channel' added (type=['object'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "channel.$ref",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'channel.$ref' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "messages",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'messages' added (type=['array'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "messages[].$ref",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'messages[].$ref' added (type=['string'], required=True, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "reply",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'reply' added (type=['any'], required=False, nullable=False, has_default=False)"
+            ]
+          },
+          {
+            "field_path": "title",
+            "change_kinds": [
+              "ADDED"
+            ],
+            "details": [
+              "Field 'title' added (type=['string'], required=False, nullable=False, has_default=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 36 changed field(s): BACKWARD_COMPATIBLE=3, BREAKING=6, UNKNOWN=27.",
+        "rule_trace": [
+          "bindings: RULE_INCOMPATIBLE_TYPE_CHANGE -> BREAKING",
+          "externalDocs: RULE_INCOMPATIBLE_TYPE_CHANGE -> BREAKING",
+          "bindings.amqp: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.amqp1: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.anypointmq: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.googlepubsub: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.http: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.ibmmq: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.jms: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.kafka: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.mqtt: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.mqtt5: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.nats: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.pulsar: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.redis: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.sns: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.solace: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.sqs: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.stomp: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "bindings.ws: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "externalDocs.description: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "externalDocs.url: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "message: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "operationId: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].description: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].externalDocs: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].externalDocs.description: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].externalDocs.url: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "tags[].name: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "action: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "channel: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "channel.$ref: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "messages: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "messages[].$ref: RULE_ADD_REQUIRED_FIELD -> BREAKING",
+          "reply: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE",
+          "title: RULE_ADD_OPTIONAL_FIELD -> BACKWARD_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 14,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-2.6.0-to-3.0.0-tag",
+      "title": "AsyncAPI 2.6.0 \u2192 3.0.0: tag.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_tag",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "2.6.0",
+      "commit_v2": "3.0.0",
+      "commit_message": "AsyncAPI schema definition upgrade 2.6.0 -> 3.0.0",
+      "commit_date": "3.0.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_tag_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_tag_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatible_verified",
+      "verified_consumer_failure": false,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/2.6.0/tag.json",
+        "v1_errors": [],
+        "v2_errors": []
+      },
+      "notes": "AsyncAPI 2.6.0 -> 3.0.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 3,
+        "added": 0,
+        "removed": 2,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "externalDocs",
+            "change_kinds": [
+              "TYPE_CHANGED"
+            ],
+            "details": [
+              "Type changed: ['object'] -> ['any']"
+            ]
+          },
+          {
+            "field_path": "externalDocs.description",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'externalDocs.description' removed (was required=False, nullable=False)"
+            ]
+          },
+          {
+            "field_path": "externalDocs.url",
+            "change_kinds": [
+              "REMOVED"
+            ],
+            "details": [
+              "Field 'externalDocs.url' removed (was required=True, nullable=False)"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "BREAKING",
+        "backward_compatible": false,
+        "forward_compatible": false,
+        "summary": "Overall deterministic verdict: BREAKING. Evaluated 3 changed field(s): BREAKING=1, UNKNOWN=2.",
+        "rule_trace": [
+          "externalDocs: RULE_INCOMPATIBLE_TYPE_CHANGE -> BREAKING",
+          "externalDocs.description: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN",
+          "externalDocs.url: RULE_REMOVE_FIELD_UNKNOWN_LINEAGE -> UNKNOWN"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 3,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-2.6.0-to-3.0.0-externalDocs",
+      "title": "AsyncAPI 2.6.0 \u2192 3.0.0: externalDocs.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_externalDocs",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "2.6.0",
+      "commit_v2": "3.0.0",
+      "commit_message": "AsyncAPI schema definition upgrade 2.6.0 -> 3.0.0",
+      "commit_date": "3.0.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_externalDocs_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_2.6.0_to_3.0.0_externalDocs_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatible_verified",
+      "verified_consumer_failure": false,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/2.6.0/externalDocs.json",
+        "v1_errors": [],
+        "v2_errors": []
+      },
+      "notes": "AsyncAPI 2.6.0 -> 3.0.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 2,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-3.0.0-to-3.1.0-info",
+      "title": "AsyncAPI 3.0.0 \u2192 3.1.0: info.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_info",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "3.0.0",
+      "commit_v2": "3.1.0",
+      "commit_message": "AsyncAPI schema definition upgrade 3.0.0 -> 3.1.0",
+      "commit_date": "3.1.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_3.0.0_to_3.1.0_info_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_3.0.0_to_3.1.0_info_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatible_verified",
+      "verified_consumer_failure": false,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/3.0.0/info.json",
+        "v1_errors": [],
+        "v2_errors": []
+      },
+      "notes": "AsyncAPI 3.0.0 -> 3.1.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 1,
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "renamed": 0,
+        "fields": [
+          {
+            "field_path": "$root.constraints",
+            "change_kinds": [
+              "ROOT_RULE_CHANGED"
+            ],
+            "details": [
+              "Root composition constraints changed: ['allOf'] -> ['allOf']"
+            ]
+          }
+        ]
+      },
+      "deterministic_compatibility": {
+        "overall": "CONDITIONAL",
+        "backward_compatible": null,
+        "forward_compatible": null,
+        "summary": "Overall deterministic verdict: CONDITIONAL. Evaluated 1 changed field(s): CONDITIONAL=1.",
+        "rule_trace": [
+          "$root.constraints: RULE_ROOT_COMPOSITION_MODIFIED -> CONDITIONAL"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 10,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-3.0.0-to-3.1.0-server",
+      "title": "AsyncAPI 3.0.0 \u2192 3.1.0: server.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_server",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "3.0.0",
+      "commit_v2": "3.1.0",
+      "commit_message": "AsyncAPI schema definition upgrade 3.0.0 -> 3.1.0",
+      "commit_date": "3.1.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_3.0.0_to_3.1.0_server_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_3.0.0_to_3.1.0_server_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatible_verified",
+      "verified_consumer_failure": false,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/3.0.0/server.json",
+        "v1_errors": [],
+        "v2_errors": []
+      },
+      "notes": "AsyncAPI 3.0.0 -> 3.1.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 12,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    },
+    {
+      "id": "real-asyncapi-3.0.0-to-3.1.0-operation",
+      "title": "AsyncAPI 3.0.0 \u2192 3.1.0: operation.json",
+      "repo_key": "asyncapi-schemas",
+      "repo_url": "https://github.com/asyncapi/spec-json-schemas",
+      "license": "Apache-2.0",
+      "contract_name": "asyncapi_operation",
+      "format": "json_schema",
+      "schema_name": null,
+      "commit_v1": "3.0.0",
+      "commit_v2": "3.1.0",
+      "commit_message": "AsyncAPI schema definition upgrade 3.0.0 -> 3.1.0",
+      "commit_date": "3.1.0",
+      "v1_path": "real_data/snapshots/real_asyncapi_3.0.0_to_3.1.0_operation_v1.json",
+      "v2_path": "real_data/snapshots/real_asyncapi_3.0.0_to_3.1.0_operation_v2.json",
+      "rename_map": {},
+      "label_quality": "confirmed_compatible_verified",
+      "verified_consumer_failure": false,
+      "executable_validation": {
+        "fixture": "real_data/repos/asyncapi-schemas/examples/3.0.0/operation.json",
+        "v1_errors": [],
+        "v2_errors": []
+      },
+      "notes": "AsyncAPI 3.0.0 -> 3.1.0 definition schema comparison with official example fixture check.",
+      "diff_summary": {
+        "changed_field_count": 0,
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "renamed": 0,
+        "fields": []
+      },
+      "deterministic_compatibility": {
+        "overall": "FULLY_COMPATIBLE",
+        "backward_compatible": true,
+        "forward_compatible": true,
+        "summary": "No schema differences detected between v1 and v2.",
+        "rule_trace": [
+          "RULE_NO_DIFF -> FULLY_COMPATIBLE"
+        ]
+      },
+      "lineage_summary": {
+        "confirmed_edges": 12,
+        "inferred_edges": 1,
+        "unknown_edges": 1,
+        "affected_consumers": [],
+        "affected_tests": [
+          "schemas.test.mjs"
+        ],
+        "limitation": "asyncapi/spec-json-schemas defines specification schemas and validation fixtures only; no application consumer services exist in this repository."
+      }
+    }
+  ]
+}
